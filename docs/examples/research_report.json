@@ -3,7 +3,7 @@
   "offline": true,
   "cycles": 2,
   "expert_calls": 24,
-  "elapsed_seconds": 0.006440545999794267,
+  "elapsed_seconds": 0.016151007999951617,
   "accepted": [
     {
       "spec_id": "h1-dual-momentum-v0",
@@ -23,12 +23,12 @@
     {
       "spec_id": "h1-dual-momentum-vol10-v0",
       "family": "H1_DUAL_MOMENTUM",
-      "hash": "c4d219886d9c72b48588ea624c20380d3d7eef3edaef61e37544705975407190"
+      "hash": "400f112c4eb44f5e6c9601a74e5d960c031b9f81209f6f485e7f31cfb4a8d175"
     },
     {
       "spec_id": "h1-dual-momentum-cost-annotated-v0",
       "family": "H1_DUAL_MOMENTUM",
-      "hash": "e20b0bbf818e9e222b8a20e1db8b92bb21391a71769e4c01cc91ba61c0ddaf10"
+      "hash": "004d5b7fc1b65567bc0a6ab0d81c324a3b75ea6346cf14f70b95f135289ba36f"
     },
     {
       "spec_id": "h1-dual-momentum-126d-v0",
@@ -83,9 +83,9 @@
       "cycle": 0,
       "expert": "CostStressExpert",
       "target": "H3 5-day reversal frozen",
-      "severity": "INFO",
+      "severity": "WARN",
       "issues": [
-        "cost knobs match bake-off 10/20 bps + 5 bps adverse"
+        "H3 naive 2x annual cost drag \u2248 0.20160000; pre-register INCONCLUSIVE if no edge larger than this"
       ],
       "accept": true
     },
@@ -205,9 +205,9 @@
       "cycle": 1,
       "expert": "CostStressExpert",
       "target": "H3 5-day reversal frozen",
-      "severity": "INFO",
+      "severity": "WARN",
       "issues": [
-        "cost knobs match bake-off 10/20 bps + 5 bps adverse"
+        "H3 naive 2x annual cost drag \u2248 0.20160000; pre-register INCONCLUSIVE if no edge larger than this"
       ],
       "accept": true
     },
@@ -299,6 +299,23 @@
     "skip duplicate spec_id h1-dual-momentum-vol10-v0 in later cycle",
     "skip duplicate spec_id h1-dual-momentum-cost-annotated-v0 in later cycle"
   ],
-  "registry_audit_tip": "9393a718517dbd66322f74beb7d5c7a4f1766b23799dbc9ddbcb8c9d6211b974",
-  "claim": "Research produced typed specs only. No orders were placed."
+  "features": {
+    "through": "2021-12-31",
+    "holdout_peek": false,
+    "n_spy_sessions": 1044,
+    "spy_12m_tr": "0.00971974",
+    "efa_12m_tr": "0.14691337",
+    "bil_12m_tr": "0.00018531",
+    "tlt_12m_tr": "-0.04848011",
+    "spy_efa_12m_spread": "-0.13719363",
+    "spy_realized_vol_ann": "0.17453176",
+    "spy_max_dd_research": "0.39370916",
+    "h3_naive_cost_drag_1x_ann": "0.10080000",
+    "h3_naive_cost_drag_2x_ann": "0.20160000",
+    "note": "Features are descriptive of the research window only. They are not an edge claim and must not be computed on holdout bars."
+  },
+  "research_end": "2021-12-31",
+  "n_research_bars": 1044,
+  "registry_audit_tip": "b3c2d9a120d91455ba644269a18e31bf5a8337cd0ba921f1eeeea85c3cc19c79",
+  "claim": "Research produced typed specs only. No orders were placed. Experts saw research-window bars only."
 }

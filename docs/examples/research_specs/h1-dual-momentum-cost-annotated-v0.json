@@ -20,7 +20,7 @@
   },
   "lookback_days": 252,
   "name": "H1 dual momentum (absolute + relative, Antonacci-style method)",
-  "notes": "Relative winner of SPY vs EFA; hold winner only if 12m TR > BIL; else TLT if TLT 12m > BIL else BIL. Vol targeting scale-down only. Citation is methodological (Antonacci GEM), not a performance claim. CostStress: require 1x=10bps and 2x=20bps one-way plus 5bps adverse. Do not accept a spec that only 'works' at 0 bps.",
+  "notes": "Relative winner of SPY vs EFA; hold winner only if 12m TR > BIL; else TLT if TLT 12m > BIL else BIL. Vol targeting scale-down only. Citation is methodological (Antonacci GEM), not a performance claim. CostStress: require 1x=10bps and 2x=20bps one-way plus 5bps adverse. Official 2x is same_tape_fee_overlay (same 1x fills). Do not accept a spec that only 'works' at 0 bps.",
   "params": {},
   "rebalance": "MONTHLY",
   "rebalance_n_days": 5,

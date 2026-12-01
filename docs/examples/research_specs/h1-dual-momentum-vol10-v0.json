@@ -20,7 +20,7 @@
   },
   "lookback_days": 252,
   "name": "H1 dual momentum with 10% vol target",
-  "notes": "Same H1 signals; more aggressive scale-down to cash when realized vol is high. vol_cap locked at 1.0 \u2014 this expert must never propose leverage.",
+  "notes": "Same H1 signals; more aggressive scale-down to cash when realized vol is high. vol_cap locked at 1.0 \u2014 this expert must never propose leverage. Research-window SPY vol=0.17453176 maxDD=0.39370916.",
   "params": {},
   "rebalance": "MONTHLY",
   "rebalance_n_days": 5,

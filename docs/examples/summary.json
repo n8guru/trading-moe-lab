@@ -1,38 +1,60 @@
 {
-  "audit_tip": "ebb00a7917259c090eaf227299d16d19b637b722caa2b5e0cd693057b0b1ae20",
-  "claim": "Reproducible competitor artifact. This file is not a claim that the lab beats autonomous-trading-desk / ATD. Humans paste ATD summary.json into COMPARE.md.",
+  "audit_tip": "e7b106c98ff3a01523cc56e3cf05e8e8f117ab4fa414fbfab7835f2a84d75f4d",
+  "claim": "Reproducible competitor artifact. This file is not a claim that the lab beats autonomous-trading-desk / ATD. Humans paste ATD summary.json into COMPARE.md or run `python3 tmoe compare --ours ... --theirs ...`.",
   "cost_model": {
     "adverse_bps": 5,
     "adverse_on": "open (+buy / -sell)",
     "bps_1x": 10,
     "bps_2x": 20,
     "fee_on": "one-way fill notional",
-    "settlement": "T+1 cash, no same-day reuse of sell proceeds"
+    "order_days": "rebalance_session_plus_next_t1_buy_completion",
+    "settlement": "T+1 cash, no same-day reuse of sell proceeds",
+    "two_x_extra_bps": 10,
+    "two_x_mode": "same_tape_fee_overlay"
   },
   "date_range": {
     "end": "2023-12-29",
     "start": "2018-01-02"
   },
-  "digests_sha256": "d2c2dd1edbdf565c35dd20fb532e989ce1b64e4018e65320cd416d5bfce897bd",
+  "digests_sha256": "e74a91b9f42be5729c25a08159a50741e007a475a7e0ead313333fe4ab20cf88",
   "fixtures_dir": "/workspace/bakeoff/fixtures/v0",
   "float_policy_id": "decimal-v0-8dp-half-even",
-  "generated_utc": "2026-08-28T09:32:48Z",
+  "generated_utc": "2026-12-01T18:23:40Z",
   "initial_cash": "1000000.00",
   "lab": "trading-moe-lab",
+  "multiple_testing": {
+    "deflated_sharpe_prob": {
+      "CASH_1x": 0.0,
+      "CASH_2x": 1.0,
+      "EW_1x": 0.0,
+      "EW_2x": 0.0,
+      "H1_1x": 0.0,
+      "H1_2x": 0.0,
+      "H2_1x": 0.0,
+      "H2_2x": 0.0,
+      "H3_1x": 0.0,
+      "H3_2x": 0.0,
+      "SPY_1x": 0.0,
+      "SPY_2x": 0.0
+    },
+    "note": "DSR is Bailey/Borwein/L\u00f3pez de Prado probability that observed Sharpe exceeds the expected max under N=3 pre-registered families (Gaussian SR variance). It is a haircut, not a skill claim. Research-ledger trials are counted separately.",
+    "pre_registered_families": 3
+  },
   "outcomes": {
     "H1": "INCONCLUSIVE",
     "H2": "INCONCLUSIVE",
     "H3": "INCONCLUSIVE"
   },
+  "protocol_version": "1.1.0",
   "registry": {
-    "audit_tip": "ebb00a7917259c090eaf227299d16d19b637b722caa2b5e0cd693057b0b1ae20",
+    "audit_tip": "e7b106c98ff3a01523cc56e3cf05e8e8f117ab4fa414fbfab7835f2a84d75f4d",
     "champion": null,
     "holdout_leases": [],
     "trials": [
       {
-        "created_ts": "2026-08-28T09:32:37Z",
+        "created_ts": "2026-12-01T18:23:36Z",
         "family": "H1_DUAL_MOMENTUM",
-        "metrics_json": "{\"cagr\":\"-0.08486692\",\"display_float64\":{\"cagr\":-0.08486691708676868,\"hit_rate\":0.5604606525911708,\"max_drawdown\":0.5545770323893763,\"sharpe\":-0.8672127666668604,\"total_return\":-0.41199629667307,\"turnover_annualized\":3.915048401545602},\"hit_rate\":\"0.56046065\",\"max_drawdown\":\"0.55457703\",\"n_fills\":886,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.86721277\",\"total_return\":\"-0.41199630\",\"turnover_annualized\":\"3.91504840\"}",
+        "metrics_json": "{\"cagr\":\"-0.08488689\",\"display_float64\":{\"cagr\":-0.08488689208921713,\"hit_rate\":0.5598208573256558,\"max_drawdown\":0.5566249338608216,\"sharpe\":-0.8554965158858087,\"total_return\":-0.4120731420180854,\"turnover_annualized\":3.7288294775835187},\"hit_rate\":\"0.55982086\",\"max_drawdown\":\"0.55662493\",\"n_fills\":100,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.85549652\",\"total_return\":\"-0.41207314\",\"turnover_annualized\":\"3.72882948\"}",
         "notes": "pre-registered bake-off 1x",
         "source": "run_bakeoff",
         "spec_hash": "5e8e0b937fd83c1bad3bff50a1bf9b3bfe9245a51c2e23c5d8c7fadd4784cc61",
@@ -42,21 +64,21 @@
         "trial_id": "bakeoff-H1-1x"
       },
       {
-        "created_ts": "2026-08-28T09:32:38Z",
+        "created_ts": "2026-12-01T18:23:36Z",
         "family": "H1_DUAL_MOMENTUM",
-        "metrics_json": "{\"cagr\":\"-0.08796100\",\"display_float64\":{\"cagr\":-0.08796100026050424,\"hit_rate\":0.5598208573256558,\"max_drawdown\":0.5596128478424693,\"sharpe\":-0.8960730708697111,\"total_return\":-0.4238001968216528,\"turnover_annualized\":3.922359725566505},\"hit_rate\":\"0.55982086\",\"max_drawdown\":\"0.55961285\",\"n_fills\":870,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.89607307\",\"total_return\":\"-0.42380020\",\"turnover_annualized\":\"3.92235973\"}",
-        "notes": "pre-registered bake-off 2x",
+        "metrics_json": "{\"cagr\":\"-0.08970464\",\"display_float64\":{\"cagr\":-0.08970463742734257,\"hit_rate\":0.5591810620601407,\"max_drawdown\":0.5695018226947657,\"sharpe\":-0.8782380906308592,\"total_return\":-0.43036473385736285,\"turnover_annualized\":3.7864389374056864},\"hit_rate\":\"0.55918106\",\"max_drawdown\":\"0.56950182\",\"n_fills\":100,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.87823809\",\"total_return\":\"-0.43036473\",\"turnover_annualized\":\"3.78643894\"}",
+        "notes": "pre-registered bake-off 2x same-tape overlay",
         "source": "run_bakeoff",
         "spec_hash": "5e8e0b937fd83c1bad3bff50a1bf9b3bfe9245a51c2e23c5d8c7fadd4784cc61",
         "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":\"TLT\",\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H1_DUAL_MOMENTUM\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":252,\"name\":\"H1 dual momentum (absolute + relative, Antonacci-style method)\",\"notes\":\"Relative winner of SPY vs EFA; hold winner only if 12m TR > BIL; else TLT if TLT 12m > BIL else BIL. Vol targeting scale-down only. Citation is methodological (Antonacci GEM), not a performance claim.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":\"0.12\"},\"risk_assets\":[\"SPY\",\"EFA\"],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h1-dual-momentum-v0\",\"top_k\":1,\"universe\":[\"SPY\",\"EFA\",\"TLT\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
         "split": "bakeoff_eval",
         "status": "REGISTERED",
-        "trial_id": "bakeoff-H1-2x"
+        "trial_id": "bakeoff-H1-2x-overlay"
       },
       {
-        "created_ts": "2026-08-28T09:32:39Z",
+        "created_ts": "2026-12-01T18:23:37Z",
         "family": "H2_CS_MOMENTUM",
-        "metrics_json": "{\"cagr\":\"-0.06116937\",\"display_float64\":{\"cagr\":-0.06116936654363205,\"hit_rate\":0.3915547024952015,\"max_drawdown\":0.45501134176937064,\"sharpe\":-0.8475619490415384,\"total_return\":-0.3147307478864,\"turnover_annualized\":3.771134862302028},\"hit_rate\":\"0.39155470\",\"max_drawdown\":\"0.45501134\",\"n_fills\":1299,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.84756195\",\"total_return\":\"-0.31473075\",\"turnover_annualized\":\"3.77113486\"}",
+        "metrics_json": "{\"cagr\":\"-0.06013989\",\"display_float64\":{\"cagr\":-0.060139891485442395,\"hit_rate\":0.39283429302623163,\"max_drawdown\":0.45437806778190093,\"sharpe\":-0.8321317603910986,\"total_return\":-0.3102190904299,\"turnover_annualized\":3.459856353931556},\"hit_rate\":\"0.39283429\",\"max_drawdown\":\"0.45437807\",\"n_fills\":128,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.83213176\",\"total_return\":\"-0.31021909\",\"turnover_annualized\":\"3.45985635\"}",
         "notes": "pre-registered bake-off 1x",
         "source": "run_bakeoff",
         "spec_hash": "66595bea68eae7d5464d82450f771fc945268b3a720c7e62af9921f77a361d0c",
@@ -66,21 +88,21 @@
         "trial_id": "bakeoff-H2-1x"
       },
       {
-        "created_ts": "2026-08-28T09:32:40Z",
+        "created_ts": "2026-12-01T18:23:37Z",
         "family": "H2_CS_MOMENTUM",
-        "metrics_json": "{\"cagr\":\"-0.05582395\",\"display_float64\":{\"cagr\":-0.05582395233855007,\"hit_rate\":0.3941138835572617,\"max_drawdown\":0.4437762690273996,\"sharpe\":-0.6550949527217832,\"total_return\":-0.2910342932932,\"turnover_annualized\":3.6294697034484407},\"hit_rate\":\"0.39411388\",\"max_drawdown\":\"0.44377627\",\"n_fills\":1281,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.65509495\",\"total_return\":\"-0.29103429\",\"turnover_annualized\":\"3.62946970\"}",
-        "notes": "pre-registered bake-off 2x",
+        "metrics_json": "{\"cagr\":\"-0.06435741\",\"display_float64\":{\"cagr\":-0.06435741285169792,\"hit_rate\":0.39283429302623163,\"max_drawdown\":0.46780765544716574,\"sharpe\":-0.8683524903851326,\"total_return\":-0.3285466864598,\"turnover_annualized\":3.5041829541403424},\"hit_rate\":\"0.39283429\",\"max_drawdown\":\"0.46780766\",\"n_fills\":128,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.86835249\",\"total_return\":\"-0.32854669\",\"turnover_annualized\":\"3.50418295\"}",
+        "notes": "pre-registered bake-off 2x same-tape overlay",
         "source": "run_bakeoff",
         "spec_hash": "66595bea68eae7d5464d82450f771fc945268b3a720c7e62af9921f77a361d0c",
         "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H2_CS_MOMENTUM\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":252,\"name\":\"H2 cross-sectional relative momentum top-2\",\"notes\":\"Hold top-2 12m TR names among non-cash universe iff each beats BIL 12m; else sleeve to BIL.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.55\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":\"0.15\"},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h2-cs-momentum-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"TLT\",\"GLD\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
         "split": "bakeoff_eval",
         "status": "REGISTERED",
-        "trial_id": "bakeoff-H2-2x"
+        "trial_id": "bakeoff-H2-2x-overlay"
       },
       {
-        "created_ts": "2026-08-28T09:32:41Z",
+        "created_ts": "2026-12-01T18:23:38Z",
         "family": "H3_REVERSAL",
-        "metrics_json": "{\"cagr\":\"-0.09103173\",\"display_float64\":{\"cagr\":-0.09103173353631244,\"hit_rate\":0.4708893154190659,\"max_drawdown\":0.5872168449487092,\"sharpe\":-0.4720349534239395,\"total_return\":-0.4353191980782,\"turnover_annualized\":17.476176238907673},\"hit_rate\":\"0.47088932\",\"max_drawdown\":\"0.58721684\",\"n_fills\":709,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.47203495\",\"total_return\":\"-0.43531920\",\"turnover_annualized\":\"17.47617624\"}",
+        "metrics_json": "{\"cagr\":\"-0.08241310\",\"display_float64\":{\"cagr\":-0.08241309848600958,\"hit_rate\":0.47472808701215613,\"max_drawdown\":0.5576727142450544,\"sharpe\":-0.45757472967414176,\"total_return\":-0.4024924034004,\"turnover_annualized\":17.032796477837643},\"hit_rate\":\"0.47472809\",\"max_drawdown\":\"0.55767271\",\"n_fills\":305,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.45757473\",\"total_return\":\"-0.40249240\",\"turnover_annualized\":\"17.03279648\"}",
         "notes": "pre-registered bake-off 1x",
         "source": "run_bakeoff",
         "spec_hash": "cad30f9295536909b9644f32c06965972cc9b53a542c519248051dd4b54722a5",
@@ -90,21 +112,21 @@
         "trial_id": "bakeoff-H3-1x"
       },
       {
-        "created_ts": "2026-08-28T09:32:43Z",
+        "created_ts": "2026-12-01T18:23:38Z",
         "family": "H3_REVERSAL",
-        "metrics_json": "{\"cagr\":\"-0.11165622\",\"display_float64\":{\"cagr\":-0.11165622252050778,\"hit_rate\":0.4638515674984005,\"max_drawdown\":0.6139117298697093,\"sharpe\":-0.6086028263474057,\"total_return\":-0.5078246193054,\"turnover_annualized\":17.842147723983942},\"hit_rate\":\"0.46385157\",\"max_drawdown\":\"0.61391173\",\"n_fills\":642,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.60860283\",\"total_return\":\"-0.50782462\",\"turnover_annualized\":\"17.84214772\"}",
-        "notes": "pre-registered bake-off 2x",
+        "metrics_json": "{\"cagr\":\"-0.10427446\",\"display_float64\":{\"cagr\":-0.10427445683053765,\"hit_rate\":0.4696097248880358,\"max_drawdown\":0.6213424603773628,\"sharpe\":-0.4996549018971317,\"total_return\":-0.4828232716008,\"turnover_annualized\":18.799987437307006},\"hit_rate\":\"0.46960972\",\"max_drawdown\":\"0.62134246\",\"n_fills\":305,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.49965490\",\"total_return\":\"-0.48282327\",\"turnover_annualized\":\"18.79998744\"}",
+        "notes": "pre-registered bake-off 2x same-tape overlay",
         "source": "run_bakeoff",
         "spec_hash": "cad30f9295536909b9644f32c06965972cc9b53a542c519248051dd4b54722a5",
         "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":80},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H3_REVERSAL\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":5,\"name\":\"H3 2-5 day reversal (tiny quota; expected INCONCLUSIVE)\",\"notes\":\"Buy the two worst 5-session TR names, rebalance every 5 sessions. High turnover plus 10\\u201320 bps costs plus adverse/partial fills. Pre-registered expected outcome: INCONCLUSIVE / FAIL after costs. Tiny familywise quota.\",\"params\":{},\"rebalance\":\"EVERY_N_DAYS\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.55\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h3-reversal-2to5d-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
         "split": "bakeoff_eval",
         "status": "REGISTERED",
-        "trial_id": "bakeoff-H3-2x"
+        "trial_id": "bakeoff-H3-2x-overlay"
       },
       {
-        "created_ts": "2026-08-28T09:32:44Z",
+        "created_ts": "2026-12-01T18:23:38Z",
         "family": "BENCHMARK_SPY",
-        "metrics_json": "{\"cagr\":\"-0.07554013\",\"display_float64\":{\"cagr\":-0.07554013216213637,\"hit_rate\":0.48112603966730644,\"max_drawdown\":0.5580349024353314,\"sharpe\":-0.46592571934221116,\"total_return\":-0.3751890306446939,\"turnover_annualized\":0.1993312308876408},\"hit_rate\":\"0.48112604\",\"max_drawdown\":\"0.55803490\",\"n_fills\":2,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.46592572\",\"total_return\":\"-0.37518903\",\"turnover_annualized\":\"0.19933123\"}",
+        "metrics_json": "{\"cagr\":\"-0.07554013\",\"display_float64\":{\"cagr\":-0.07554013216213637,\"hit_rate\":0.48112603966730644,\"max_drawdown\":0.5580349024353314,\"sharpe\":-0.46592571934221116,\"total_return\":-0.3751890306446939,\"turnover_annualized\":0.1993312308876408},\"hit_rate\":\"0.48112604\",\"max_drawdown\":\"0.55803490\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.46592572\",\"total_return\":\"-0.37518903\",\"turnover_annualized\":\"0.19933123\"}",
         "notes": "pre-registered bake-off 1x",
         "source": "run_bakeoff",
         "spec_hash": "ae8fec069b71b301472f7c87e82b6e6af24cbc13c402413f7c621bfdec81bcf2",
@@ -114,21 +136,21 @@
         "trial_id": "bakeoff-SPY-1x"
       },
       {
-        "created_ts": "2026-08-28T09:32:44Z",
+        "created_ts": "2026-12-01T18:23:38Z",
         "family": "BENCHMARK_SPY",
-        "metrics_json": "{\"cagr\":\"-0.07553004\",\"display_float64\":{\"cagr\":-0.0755300427938399,\"hit_rate\":0.48112603966730644,\"max_drawdown\":0.5579829503820445,\"sharpe\":-0.4659500246598067,\"total_return\":-0.3751481991820482,\"turnover_annualized\":0.19929943431592095},\"hit_rate\":\"0.48112604\",\"max_drawdown\":\"0.55798295\",\"n_fills\":1,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.46595002\",\"total_return\":\"-0.37514820\",\"turnover_annualized\":\"0.19929943\"}",
-        "notes": "pre-registered bake-off 2x",
+        "metrics_json": "{\"cagr\":\"-0.07563082\",\"display_float64\":{\"cagr\":-0.07563082340816082,\"hit_rate\":0.48112603966730644,\"max_drawdown\":0.5585334034673758,\"sharpe\":-0.4656560883960296,\"total_return\":-0.37555595645397233,\"turnover_annualized\":0.19957813265880167},\"hit_rate\":\"0.48112604\",\"max_drawdown\":\"0.55853340\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.46565609\",\"total_return\":\"-0.37555596\",\"turnover_annualized\":\"0.19957813\"}",
+        "notes": "pre-registered bake-off 2x same-tape overlay",
         "source": "run_bakeoff",
         "spec_hash": "ae8fec069b71b301472f7c87e82b6e6af24cbc13c402413f7c621bfdec81bcf2",
         "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_SPY\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"Buy and hold SPY\",\"notes\":\"Benchmark. Kill threshold is intentionally high so the benchmark is not frozen.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-spy-buyhold-v0\",\"top_k\":1,\"universe\":[\"SPY\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
         "split": "bakeoff_eval",
         "status": "REGISTERED",
-        "trial_id": "bakeoff-SPY-2x"
+        "trial_id": "bakeoff-SPY-2x-overlay"
       },
       {
-        "created_ts": "2026-08-28T09:32:46Z",
+        "created_ts": "2026-12-01T18:23:39Z",
         "family": "BENCHMARK_EQUAL_WEIGHT",
-        "metrics_json": "{\"cagr\":\"-0.02974066\",\"display_float64\":{\"cagr\":-0.029740663126041806,\"hit_rate\":0.4888035828534869,\"max_drawdown\":0.4546082807643582,\"sharpe\":-0.3179937213584559,\"total_return\":-0.16538049427153825,\"turnover_annualized\":1.3558555069670315},\"hit_rate\":\"0.48880358\",\"max_drawdown\":\"0.45460828\",\"n_fills\":10166,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.31799372\",\"total_return\":\"-0.16538049\",\"turnover_annualized\":\"1.35585551\"}",
+        "metrics_json": "{\"cagr\":\"-0.02399670\",\"display_float64\":{\"cagr\":-0.023996702034810843,\"hit_rate\":0.4875239923224568,\"max_drawdown\":0.4540893287064884,\"sharpe\":-0.2734821391303031,\"total_return\":-0.13535531804773,\"turnover_annualized\":0.5031096091941232},\"hit_rate\":\"0.48752399\",\"max_drawdown\":\"0.45408933\",\"n_fills\":711,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.27348214\",\"total_return\":\"-0.13535532\",\"turnover_annualized\":\"0.50310961\"}",
         "notes": "pre-registered bake-off 1x",
         "source": "run_bakeoff",
         "spec_hash": "4359191139b4954fd53bb82a3660ae8e57feeba7d1886657c247500f57432bca",
@@ -138,21 +160,21 @@
         "trial_id": "bakeoff-EW-1x"
       },
       {
-        "created_ts": "2026-08-28T09:32:47Z",
+        "created_ts": "2026-12-01T18:23:39Z",
         "family": "BENCHMARK_EQUAL_WEIGHT",
-        "metrics_json": "{\"cagr\":\"-0.03095287\",\"display_float64\":{\"cagr\":-0.03095286636212631,\"hit_rate\":0.48816378758797185,\"max_drawdown\":0.45647180115065406,\"sharpe\":-0.32759093288193253,\"total_return\":-0.17160466796682058,\"turnover_annualized\":1.3535999502243354},\"hit_rate\":\"0.48816379\",\"max_drawdown\":\"0.45647180\",\"n_fills\":10151,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.32759093\",\"total_return\":\"-0.17160467\",\"turnover_annualized\":\"1.35359995\"}",
-        "notes": "pre-registered bake-off 2x",
+        "metrics_json": "{\"cagr\":\"-0.02441915\",\"display_float64\":{\"cagr\":-0.0244191541544119,\"hit_rate\":0.4875239923224568,\"max_drawdown\":0.4554137779727886,\"sharpe\":-0.27593691362111256,\"total_return\":-0.13759380036122917,\"turnover_annualized\":0.5041705411514068},\"hit_rate\":\"0.48752399\",\"max_drawdown\":\"0.45541378\",\"n_fills\":711,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.27593691\",\"total_return\":\"-0.13759380\",\"turnover_annualized\":\"0.50417054\"}",
+        "notes": "pre-registered bake-off 2x same-tape overlay",
         "source": "run_bakeoff",
         "spec_hash": "4359191139b4954fd53bb82a3660ae8e57feeba7d1886657c247500f57432bca",
         "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_EQUAL_WEIGHT\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"Equal-weight allowlisted non-cash ETFs\",\"notes\":\"\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.20\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-equal-weight-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"TLT\",\"GLD\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
         "split": "bakeoff_eval",
         "status": "REGISTERED",
-        "trial_id": "bakeoff-EW-2x"
+        "trial_id": "bakeoff-EW-2x-overlay"
       },
       {
-        "created_ts": "2026-08-28T09:32:48Z",
+        "created_ts": "2026-12-01T18:23:40Z",
         "family": "BENCHMARK_CASH",
-        "metrics_json": "{\"cagr\":\"0.01957050\",\"display_float64\":{\"cagr\":0.01957049957366509,\"hit_rate\":0.8055022392834293,\"max_drawdown\":0.001167031923050221,\"sharpe\":-0.8939817676924687,\"total_return\":0.12305199262353565,\"turnover_annualized\":0.15417137472995365},\"hit_rate\":\"0.80550224\",\"max_drawdown\":\"0.00116703\",\"n_fills\":2,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.89398177\",\"total_return\":\"0.12305199\",\"turnover_annualized\":\"0.15417137\"}",
+        "metrics_json": "{\"cagr\":\"0.01957050\",\"display_float64\":{\"cagr\":0.01957049957366509,\"hit_rate\":0.8055022392834293,\"max_drawdown\":0.001167031923050221,\"sharpe\":-0.8939817676924687,\"total_return\":0.12305199262353565,\"turnover_annualized\":0.15417137472995365},\"hit_rate\":\"0.80550224\",\"max_drawdown\":\"0.00116703\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.89398177\",\"total_return\":\"0.12305199\",\"turnover_annualized\":\"0.15417137\"}",
         "notes": "pre-registered bake-off 1x",
         "source": "run_bakeoff",
         "spec_hash": "a874da4534678bb95e5b286790e75c3773ab2b8dec6ade08a12efc9f50fe7403",
@@ -162,16 +184,16 @@
         "trial_id": "bakeoff-CASH-1x"
       },
       {
-        "created_ts": "2026-08-28T09:32:48Z",
+        "created_ts": "2026-12-01T18:23:40Z",
         "family": "BENCHMARK_CASH",
-        "metrics_json": "{\"cagr\":\"0.01957050\",\"display_float64\":{\"cagr\":0.019570501571616036,\"hit_rate\":0.8055022392834293,\"max_drawdown\":0.0011670209432147179,\"sharpe\":-14.349968703129445,\"total_return\":0.123052005800822,\"turnover_annualized\":0.15417004285769242},\"hit_rate\":\"0.80550224\",\"max_drawdown\":\"0.00116702\",\"n_fills\":1,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-14.34996870\",\"total_return\":\"0.12305201\",\"turnover_annualized\":\"0.15417004\"}",
-        "notes": "pre-registered bake-off 2x",
+        "metrics_json": "{\"cagr\":\"0.01958902\",\"display_float64\":{\"cagr\":0.019589017862559423,\"hit_rate\":0.8055022392834293,\"max_drawdown\":0.0011681517797770956,\"sharpe\":11.665008994183117,\"total_return\":0.12317413368408674,\"turnover_annualized\":0.15431903347317646},\"hit_rate\":\"0.80550224\",\"max_drawdown\":\"0.00116815\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"11.66500899\",\"total_return\":\"0.12317413\",\"turnover_annualized\":\"0.15431903\"}",
+        "notes": "pre-registered bake-off 2x same-tape overlay",
         "source": "run_bakeoff",
         "spec_hash": "a874da4534678bb95e5b286790e75c3773ab2b8dec6ade08a12efc9f50fe7403",
         "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_CASH\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"100% BIL cash vehicle\",\"notes\":\"\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-cash-bil-v0\",\"top_k\":1,\"universe\":[\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
         "split": "bakeoff_eval",
         "status": "REGISTERED",
-        "trial_id": "bakeoff-CASH-2x"
+        "trial_id": "bakeoff-CASH-2x-overlay"
       }
     ]
   },
@@ -205,6 +227,7 @@
         "hit_rate": "0.80550224",
         "max_drawdown": "0.00116703",
         "n_fills": 2,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
@@ -217,385 +240,1054 @@
       "n_sessions": 1564,
       "run_id": "bakeoff-CASH-1x",
       "spec_hash": "a874da4534678bb95e5b286790e75c3773ab2b8dec6ade08a12efc9f50fe7403",
-      "spec_id": "bench-cash-bil-v0"
+      "spec_id": "bench-cash-bil-v0",
+      "two_x_mode": null,
+      "windows": {
+        "eval": {
+          "cagr": "0.01957050",
+          "display_float64": {
+            "cagr": 0.01957049957366509,
+            "hit_rate": 0.8055022392834293,
+            "max_drawdown": 0.001167031923050221,
+            "sharpe": -0.8939817676924687,
+            "total_return": 0.12305199262353565,
+            "turnover_annualized": 0.15417137472995365
+          },
+          "hit_rate": "0.80550224",
+          "max_drawdown": "0.00116703",
+          "n_fills": 2,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.89398177",
+          "total_return": "0.12305199",
+          "turnover_annualized": "0.15417137"
+        },
+        "holdout": {
+          "cagr": "0.03751984",
+          "display_float64": {
+            "cagr": 0.03751983526071983,
+            "hit_rate": 0.9479768786127167,
+            "max_drawdown": 0.00013185513716207229,
+            "sharpe": -28.402236752522704,
+            "total_return": 0.07585053406958568,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.94797688",
+          "max_drawdown": "0.00013186",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-28.40223675",
+          "total_return": "0.07585053",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "0.01080624",
+          "display_float64": {
+            "cagr": 0.010806244382264471,
+            "hit_rate": 0.7344199424736337,
+            "max_drawdown": 0.001167031923050221,
+            "sharpe": -0.7224125775102654,
+            "total_return": 0.04386925021891981,
+            "turnover_annualized": 0.2340439796069204
+          },
+          "hit_rate": "0.73441994",
+          "max_drawdown": "0.00116703",
+          "n_fills": 2,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.72241258",
+          "total_return": "0.04386925",
+          "turnover_annualized": "0.23404398"
+        }
+      }
     },
     "CASH_2x": {
       "adverse_bps": 5,
       "cost_bps": 20,
       "cost_multiple": "2x",
       "family": "BENCHMARK_CASH",
-      "final_nav": "1119887.78145280",
+      "final_nav": "1120009.56523800",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": false,
         "latched_on": null,
-        "nav": "1119887.78145280",
-        "peak_nav": "1119887.78145280",
+        "nav": "1121008.55406900",
+        "peak_nav": "1121008.55406900",
         "reason": null
       },
       "label": "CASH",
       "metrics": {
-        "cagr": "0.01957050",
+        "cagr": "0.01958902",
         "display_float64": {
-          "cagr": 0.019570501571616036,
+          "cagr": 0.019589017862559423,
           "hit_rate": 0.8055022392834293,
-          "max_drawdown": 0.0011670209432147179,
-          "sharpe": -14.349968703129445,
-          "total_return": 0.123052005800822,
-          "turnover_annualized": 0.15417004285769242
+          "max_drawdown": 0.0011681517797770956,
+          "sharpe": 11.665008994183117,
+          "total_return": 0.12317413368408674,
+          "turnover_annualized": 0.15431903347317646
         },
         "hit_rate": "0.80550224",
-        "max_drawdown": "0.00116702",
-        "n_fills": 1,
+        "max_drawdown": "0.00116815",
+        "n_fills": 2,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-14.34996870",
-        "total_return": "0.12305201",
-        "turnover_annualized": "0.15417004"
+        "sharpe": "11.66500899",
+        "total_return": "0.12317413",
+        "turnover_annualized": "0.15431903"
       },
-      "n_fills": 1,
-      "n_orders": 1,
+      "n_fills": 2,
+      "n_orders": 2,
       "n_sessions": 1564,
-      "run_id": "bakeoff-CASH-2x",
+      "run_id": "bakeoff-CASH-2x-overlay",
       "spec_hash": "a874da4534678bb95e5b286790e75c3773ab2b8dec6ade08a12efc9f50fe7403",
-      "spec_id": "bench-cash-bil-v0"
+      "spec_id": "bench-cash-bil-v0",
+      "two_x_mode": "same_tape_fee_overlay",
+      "windows": {
+        "eval": {
+          "cagr": "0.01958902",
+          "display_float64": {
+            "cagr": 0.019589017862559423,
+            "hit_rate": 0.8055022392834293,
+            "max_drawdown": 0.0011681517797770956,
+            "sharpe": 11.665008994183117,
+            "total_return": 0.12317413368408674,
+            "turnover_annualized": 0.15431903347317646
+          },
+          "hit_rate": "0.80550224",
+          "max_drawdown": "0.00116815",
+          "n_fills": 2,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "11.66500899",
+          "total_return": "0.12317413",
+          "turnover_annualized": "0.15431903"
+        },
+        "holdout": {
+          "cagr": "0.03755520",
+          "display_float64": {
+            "cagr": 0.037555199821067566,
+            "hit_rate": 0.9479768786127167,
+            "max_drawdown": 0.0001319816385659391,
+            "sharpe": 28.402555015186746,
+            "total_return": 0.07592332526755048,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.94797688",
+          "max_drawdown": "0.00013198",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "28.40255502",
+          "total_return": "0.07592333",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "0.01081664",
+          "display_float64": {
+            "cagr": 0.010816642505396833,
+            "hit_rate": 0.7344199424736337,
+            "max_drawdown": 0.0011681517797770956,
+            "sharpe": 6.93113646570717,
+            "total_return": 0.04391214504395727,
+            "turnover_annualized": 0.23427113120018433
+          },
+          "hit_rate": "0.73441994",
+          "max_drawdown": "0.00116815",
+          "n_fills": 2,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "6.93113647",
+          "total_return": "0.04391215",
+          "turnover_annualized": "0.23427113"
+        }
+      }
     },
     "EW_1x": {
       "adverse_bps": 5,
       "cost_bps": 10,
       "cost_multiple": "1x",
       "family": "BENCHMARK_EQUAL_WEIGHT",
-      "final_nav": "849183.22555900",
+      "final_nav": "879732.32705820",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": false,
         "latched_on": null,
-        "nav": "849183.22555900",
-        "peak_nav": "1331628.02360190",
+        "nav": "879732.32705820",
+        "peak_nav": "1374394.24510370",
         "reason": null
       },
       "label": "EW",
       "metrics": {
-        "cagr": "-0.02974066",
+        "cagr": "-0.02399670",
         "display_float64": {
-          "cagr": -0.029740663126041806,
-          "hit_rate": 0.4888035828534869,
-          "max_drawdown": 0.4546082807643582,
-          "sharpe": -0.3179937213584559,
-          "total_return": -0.16538049427153825,
-          "turnover_annualized": 1.3558555069670315
+          "cagr": -0.023996702034810843,
+          "hit_rate": 0.4875239923224568,
+          "max_drawdown": 0.4540893287064884,
+          "sharpe": -0.2734821391303031,
+          "total_return": -0.13535531804773,
+          "turnover_annualized": 0.5031096091941232
         },
-        "hit_rate": "0.48880358",
-        "max_drawdown": "0.45460828",
-        "n_fills": 10166,
+        "hit_rate": "0.48752399",
+        "max_drawdown": "0.45408933",
+        "n_fills": 711,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.31799372",
-        "total_return": "-0.16538049",
-        "turnover_annualized": "1.35585551"
+        "sharpe": "-0.27348214",
+        "total_return": "-0.13535532",
+        "turnover_annualized": "0.50310961"
       },
-      "n_fills": 10166,
-      "n_orders": 10166,
+      "n_fills": 711,
+      "n_orders": 711,
       "n_sessions": 1564,
       "run_id": "bakeoff-EW-1x",
       "spec_hash": "4359191139b4954fd53bb82a3660ae8e57feeba7d1886657c247500f57432bca",
-      "spec_id": "bench-equal-weight-v0"
+      "spec_id": "bench-equal-weight-v0",
+      "two_x_mode": null,
+      "windows": {
+        "eval": {
+          "cagr": "-0.02399670",
+          "display_float64": {
+            "cagr": -0.023996702034810843,
+            "hit_rate": 0.4875239923224568,
+            "max_drawdown": 0.4540893287064884,
+            "sharpe": -0.2734821391303031,
+            "total_return": -0.13535531804773,
+            "turnover_annualized": 0.5031096091941232
+          },
+          "hit_rate": "0.48752399",
+          "max_drawdown": "0.45408933",
+          "n_fills": 711,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.27348214",
+          "total_return": "-0.13535532",
+          "turnover_annualized": "0.50310961"
+        },
+        "holdout": {
+          "cagr": "-0.10951224",
+          "display_float64": {
+            "cagr": -0.109512237376663,
+            "hit_rate": 0.45857418111753373,
+            "max_drawdown": 0.33125178741188777,
+            "sharpe": -1.1458633008689483,
+            "total_return": -0.20564538592483866,
+            "turnover_annualized": 0.30922887111398695
+          },
+          "hit_rate": "0.45857418",
+          "max_drawdown": "0.33125179",
+          "n_fills": 244,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-1.14586330",
+          "total_return": "-0.20564539",
+          "turnover_annualized": "0.30922887"
+        },
+        "research": {
+          "cagr": "0.02425730",
+          "display_float64": {
+            "cagr": 0.02425729698870198,
+            "hit_rate": 0.5023969319271333,
+            "max_drawdown": 0.2733446664052018,
+            "sharpe": 0.16389622826757633,
+            "total_return": 0.10047269064798925,
+            "turnover_annualized": 0.5835689781081597
+          },
+          "hit_rate": "0.50239693",
+          "max_drawdown": "0.27334467",
+          "n_fills": 467,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "0.16389623",
+          "total_return": "0.10047269",
+          "turnover_annualized": "0.58356898"
+        }
+      }
     },
     "EW_2x": {
       "adverse_bps": 5,
       "cost_bps": 20,
       "cost_multiple": "2x",
       "family": "BENCHMARK_EQUAL_WEIGHT",
-      "final_nav": "842023.76244860",
+      "final_nav": "876594.16331640",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": false,
         "latched_on": null,
-        "nav": "842023.76244860",
-        "peak_nav": "1325705.04652680",
+        "nav": "879732.32705820",
+        "peak_nav": "1374394.24510370",
         "reason": null
       },
       "label": "EW",
       "metrics": {
-        "cagr": "-0.03095287",
+        "cagr": "-0.02441915",
         "display_float64": {
-          "cagr": -0.03095286636212631,
-          "hit_rate": 0.48816378758797185,
-          "max_drawdown": 0.45647180115065406,
-          "sharpe": -0.32759093288193253,
-          "total_return": -0.17160466796682058,
-          "turnover_annualized": 1.3535999502243354
+          "cagr": -0.0244191541544119,
+          "hit_rate": 0.4875239923224568,
+          "max_drawdown": 0.4554137779727886,
+          "sharpe": -0.27593691362111256,
+          "total_return": -0.13759380036122917,
+          "turnover_annualized": 0.5041705411514068
         },
-        "hit_rate": "0.48816379",
-        "max_drawdown": "0.45647180",
-        "n_fills": 10151,
+        "hit_rate": "0.48752399",
+        "max_drawdown": "0.45541378",
+        "n_fills": 711,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.32759093",
-        "total_return": "-0.17160467",
-        "turnover_annualized": "1.35359995"
+        "sharpe": "-0.27593691",
+        "total_return": "-0.13759380",
+        "turnover_annualized": "0.50417054"
       },
-      "n_fills": 10151,
-      "n_orders": 10151,
+      "n_fills": 711,
+      "n_orders": 711,
       "n_sessions": 1564,
-      "run_id": "bakeoff-EW-2x",
+      "run_id": "bakeoff-EW-2x-overlay",
       "spec_hash": "4359191139b4954fd53bb82a3660ae8e57feeba7d1886657c247500f57432bca",
-      "spec_id": "bench-equal-weight-v0"
+      "spec_id": "bench-equal-weight-v0",
+      "two_x_mode": "same_tape_fee_overlay",
+      "windows": {
+        "eval": {
+          "cagr": "-0.02441915",
+          "display_float64": {
+            "cagr": -0.0244191541544119,
+            "hit_rate": 0.4875239923224568,
+            "max_drawdown": 0.4554137779727886,
+            "sharpe": -0.27593691362111256,
+            "total_return": -0.13759380036122917,
+            "turnover_annualized": 0.5041705411514068
+          },
+          "hit_rate": "0.48752399",
+          "max_drawdown": "0.45541378",
+          "n_fills": 711,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.27593691",
+          "total_return": "-0.13759380",
+          "turnover_annualized": "0.50417054"
+        },
+        "holdout": {
+          "cagr": "-0.11006815",
+          "display_float64": {
+            "cagr": -0.11006814744302994,
+            "hit_rate": 0.45857418111753373,
+            "max_drawdown": 0.33236407254065814,
+            "sharpe": -1.146656649902694,
+            "total_return": -0.2066294089207054,
+            "turnover_annualized": 0.3102267225519412
+          },
+          "hit_rate": "0.45857418",
+          "max_drawdown": "0.33236407",
+          "n_fills": 244,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-1.14665665",
+          "total_return": "-0.20662941",
+          "turnover_annualized": "0.31022672"
+        },
+        "research": {
+          "cagr": "0.02391918",
+          "display_float64": {
+            "cagr": 0.023919176340869062,
+            "hit_rate": 0.5023969319271333,
+            "max_drawdown": 0.27396934631187064,
+            "sharpe": 0.16132816626539728,
+            "total_return": 0.09902227559021028,
+            "turnover_annualized": 0.5845292137295737
+          },
+          "hit_rate": "0.50239693",
+          "max_drawdown": "0.27396935",
+          "n_fills": 467,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "0.16132817",
+          "total_return": "0.09902228",
+          "turnover_annualized": "0.58452921"
+        }
+      }
     },
     "H1_1x": {
       "adverse_bps": 5,
       "cost_bps": 10,
       "cost_multiple": "1x",
       "family": "H1_DUAL_MOMENTUM",
-      "final_nav": "586933.80679010",
+      "final_nav": "586857.10126830",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": true,
-        "latched_on": "2021-05-13",
-        "nav": "586933.80679010",
-        "peak_nav": "1135880.16420470",
-        "reason": "DRAWDOWN 0.3500596812455145428959556803 >= 0.35"
+        "latched_on": "2021-06-04",
+        "nav": "586857.10126830",
+        "peak_nav": "1137093.18514100",
+        "reason": "DRAWDOWN 0.3505708747372973716855413838 >= 0.35"
       },
       "label": "H1",
       "metrics": {
-        "cagr": "-0.08486692",
+        "cagr": "-0.08488689",
         "display_float64": {
-          "cagr": -0.08486691708676868,
-          "hit_rate": 0.5604606525911708,
-          "max_drawdown": 0.5545770323893763,
-          "sharpe": -0.8672127666668604,
-          "total_return": -0.41199629667307,
-          "turnover_annualized": 3.915048401545602
+          "cagr": -0.08488689208921713,
+          "hit_rate": 0.5598208573256558,
+          "max_drawdown": 0.5566249338608216,
+          "sharpe": -0.8554965158858087,
+          "total_return": -0.4120731420180854,
+          "turnover_annualized": 3.7288294775835187
         },
-        "hit_rate": "0.56046065",
-        "max_drawdown": "0.55457703",
-        "n_fills": 886,
+        "hit_rate": "0.55982086",
+        "max_drawdown": "0.55662493",
+        "n_fills": 100,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.86721277",
-        "total_return": "-0.41199630",
-        "turnover_annualized": "3.91504840"
+        "sharpe": "-0.85549652",
+        "total_return": "-0.41207314",
+        "turnover_annualized": "3.72882948"
       },
-      "n_fills": 886,
-      "n_orders": 886,
+      "n_fills": 100,
+      "n_orders": 100,
       "n_sessions": 1564,
       "run_id": "bakeoff-H1-1x",
       "spec_hash": "5e8e0b937fd83c1bad3bff50a1bf9b3bfe9245a51c2e23c5d8c7fadd4784cc61",
-      "spec_id": "h1-dual-momentum-v0"
+      "spec_id": "h1-dual-momentum-v0",
+      "two_x_mode": null,
+      "windows": {
+        "eval": {
+          "cagr": "-0.08488689",
+          "display_float64": {
+            "cagr": -0.08488689208921713,
+            "hit_rate": 0.5598208573256558,
+            "max_drawdown": 0.5566249338608216,
+            "sharpe": -0.8554965158858087,
+            "total_return": -0.4120731420180854,
+            "turnover_annualized": 3.7288294775835187
+          },
+          "hit_rate": "0.55982086",
+          "max_drawdown": "0.55662493",
+          "n_fills": 100,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.85549652",
+          "total_return": "-0.41207314",
+          "turnover_annualized": "3.72882948"
+        },
+        "holdout": {
+          "cagr": "-0.09007647",
+          "display_float64": {
+            "cagr": -0.09007647345902957,
+            "hit_rate": 0.47398843930635837,
+            "max_drawdown": 0.32758931305954603,
+            "sharpe": -0.9658120083990425,
+            "total_return": -0.17086146507636457,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.47398844",
+          "max_drawdown": "0.32758931",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.96581201",
+          "total_return": "-0.17086147",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.08007211",
+          "display_float64": {
+            "cagr": -0.08007211223761349,
+            "hit_rate": 0.6030680728667306,
+            "max_drawdown": 0.4037334857615681,
+            "sharpe": -0.7739653469693716,
+            "total_return": -0.28350426013385155,
+            "turnover_annualized": 4.938747826884338
+          },
+          "hit_rate": "0.60306807",
+          "max_drawdown": "0.40373349",
+          "n_fills": 100,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.77396535",
+          "total_return": "-0.28350426",
+          "turnover_annualized": "4.93874783"
+        }
+      }
     },
     "H1_2x": {
       "adverse_bps": 5,
       "cost_bps": 20,
       "cost_multiple": "2x",
       "family": "H1_DUAL_MOMENTUM",
-      "final_nav": "574576.34724120",
+      "final_nav": "568030.30593660",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": true,
-        "latched_on": "2021-05-06",
-        "nav": "574576.34724120",
-        "peak_nav": "1124796.52418200",
-        "reason": "DRAWDOWN 0.3523545114339911303984556182 >= 0.35"
+        "latched_on": "2021-06-04",
+        "nav": "586857.10126830",
+        "peak_nav": "1137093.18514100",
+        "reason": "DRAWDOWN 0.3505708747372973716855413838 >= 0.35"
       },
       "label": "H1",
       "metrics": {
-        "cagr": "-0.08796100",
+        "cagr": "-0.08970464",
         "display_float64": {
-          "cagr": -0.08796100026050424,
-          "hit_rate": 0.5598208573256558,
-          "max_drawdown": 0.5596128478424693,
-          "sharpe": -0.8960730708697111,
-          "total_return": -0.4238001968216528,
-          "turnover_annualized": 3.922359725566505
+          "cagr": -0.08970463742734257,
+          "hit_rate": 0.5591810620601407,
+          "max_drawdown": 0.5695018226947657,
+          "sharpe": -0.8782380906308592,
+          "total_return": -0.43036473385736285,
+          "turnover_annualized": 3.7864389374056864
         },
-        "hit_rate": "0.55982086",
-        "max_drawdown": "0.55961285",
-        "n_fills": 870,
+        "hit_rate": "0.55918106",
+        "max_drawdown": "0.56950182",
+        "n_fills": 100,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.89607307",
-        "total_return": "-0.42380020",
-        "turnover_annualized": "3.92235973"
+        "sharpe": "-0.87823809",
+        "total_return": "-0.43036473",
+        "turnover_annualized": "3.78643894"
       },
-      "n_fills": 870,
-      "n_orders": 870,
+      "n_fills": 100,
+      "n_orders": 100,
       "n_sessions": 1564,
-      "run_id": "bakeoff-H1-2x",
+      "run_id": "bakeoff-H1-2x-overlay",
       "spec_hash": "5e8e0b937fd83c1bad3bff50a1bf9b3bfe9245a51c2e23c5d8c7fadd4784cc61",
-      "spec_id": "h1-dual-momentum-v0"
+      "spec_id": "h1-dual-momentum-v0",
+      "two_x_mode": "same_tape_fee_overlay",
+      "windows": {
+        "eval": {
+          "cagr": "-0.08970464",
+          "display_float64": {
+            "cagr": -0.08970463742734257,
+            "hit_rate": 0.5591810620601407,
+            "max_drawdown": 0.5695018226947657,
+            "sharpe": -0.8782380906308592,
+            "total_return": -0.43036473385736285,
+            "turnover_annualized": 3.7864389374056864
+          },
+          "hit_rate": "0.55918106",
+          "max_drawdown": "0.56950182",
+          "n_fills": 100,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.87823809",
+          "total_return": "-0.43036473",
+          "turnover_annualized": "3.78643894"
+        },
+        "holdout": {
+          "cagr": "-0.09266148",
+          "display_float64": {
+            "cagr": -0.09266148023656488,
+            "hit_rate": 0.47398843930635837,
+            "max_drawdown": 0.336026889442868,
+            "sharpe": -0.952653012761152,
+            "total_return": -0.1755304624989954,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.47398844",
+          "max_drawdown": "0.33602689",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.95265301",
+          "total_return": "-0.17553046",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.08596637",
+          "display_float64": {
+            "cagr": -0.08596637324682964,
+            "hit_rate": 0.6021093000958773,
+            "max_drawdown": 0.41529213175882945,
+            "sharpe": -0.816539563040443,
+            "total_return": -0.30166717999759346,
+            "turnover_annualized": 4.988434749833924
+          },
+          "hit_rate": "0.60210930",
+          "max_drawdown": "0.41529213",
+          "n_fills": 100,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.81653956",
+          "total_return": "-0.30166718",
+          "turnover_annualized": "4.98843475"
+        }
+      }
     },
     "H2_1x": {
       "adverse_bps": 5,
       "cost_bps": 10,
       "cost_multiple": "1x",
       "family": "H2_CS_MOMENTUM",
-      "final_nav": "685269.25211360",
+      "final_nav": "689780.90957010",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": true,
-        "latched_on": "2021-06-02",
-        "nav": "685269.25211360",
-        "peak_nav": "1180227.75905440",
-        "reason": "DRAWDOWN 0.3502891432345511122722545789 >= 0.35"
+        "latched_on": "2021-06-07",
+        "nav": "689780.90957010",
+        "peak_nav": "1182886.56807900",
+        "reason": "DRAWDOWN 0.3539834383180985688332460742 >= 0.35"
       },
       "label": "H2",
       "metrics": {
-        "cagr": "-0.06116937",
+        "cagr": "-0.06013989",
         "display_float64": {
-          "cagr": -0.06116936654363205,
-          "hit_rate": 0.3915547024952015,
-          "max_drawdown": 0.45501134176937064,
-          "sharpe": -0.8475619490415384,
-          "total_return": -0.3147307478864,
-          "turnover_annualized": 3.771134862302028
+          "cagr": -0.060139891485442395,
+          "hit_rate": 0.39283429302623163,
+          "max_drawdown": 0.45437806778190093,
+          "sharpe": -0.8321317603910986,
+          "total_return": -0.3102190904299,
+          "turnover_annualized": 3.459856353931556
         },
-        "hit_rate": "0.39155470",
-        "max_drawdown": "0.45501134",
-        "n_fills": 1299,
+        "hit_rate": "0.39283429",
+        "max_drawdown": "0.45437807",
+        "n_fills": 128,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.84756195",
-        "total_return": "-0.31473075",
-        "turnover_annualized": "3.77113486"
+        "sharpe": "-0.83213176",
+        "total_return": "-0.31021909",
+        "turnover_annualized": "3.45985635"
       },
-      "n_fills": 1299,
-      "n_orders": 1299,
+      "n_fills": 128,
+      "n_orders": 128,
       "n_sessions": 1564,
       "run_id": "bakeoff-H2-1x",
       "spec_hash": "66595bea68eae7d5464d82450f771fc945268b3a720c7e62af9921f77a361d0c",
-      "spec_id": "h2-cs-momentum-v0"
+      "spec_id": "h2-cs-momentum-v0",
+      "two_x_mode": null,
+      "windows": {
+        "eval": {
+          "cagr": "-0.06013989",
+          "display_float64": {
+            "cagr": -0.060139891485442395,
+            "hit_rate": 0.39283429302623163,
+            "max_drawdown": 0.45437806778190093,
+            "sharpe": -0.8321317603910986,
+            "total_return": -0.3102190904299,
+            "turnover_annualized": 3.459856353931556
+          },
+          "hit_rate": "0.39283429",
+          "max_drawdown": "0.45437807",
+          "n_fills": 128,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.83213176",
+          "total_return": "-0.31021909",
+          "turnover_annualized": "3.45985635"
+        },
+        "holdout": {
+          "cagr": "-0.04428292",
+          "display_float64": {
+            "cagr": -0.04428291543946268,
+            "hit_rate": 0.47398843930635837,
+            "max_drawdown": 0.16956815337792133,
+            "sharpe": -1.3693035738122126,
+            "total_return": -0.08598167402612619,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.47398844",
+          "max_drawdown": "0.16956815",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-1.36930357",
+          "total_return": "-0.08598167",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.06681502",
+          "display_float64": {
+            "cagr": -0.06681501729557796,
+            "hit_rate": 0.35282837967401726,
+            "max_drawdown": 0.3755194929893176,
+            "sharpe": -0.703667031433775,
+            "total_return": -0.2413605672299,
+            "turnover_annualized": 4.748165010894265
+          },
+          "hit_rate": "0.35282838",
+          "max_drawdown": "0.37551949",
+          "n_fills": 128,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.70366703",
+          "total_return": "-0.24136057",
+          "turnover_annualized": "4.74816501"
+        }
+      }
     },
     "H2_2x": {
       "adverse_bps": 5,
       "cost_bps": 20,
       "cost_multiple": "2x",
       "family": "H2_CS_MOMENTUM",
-      "final_nav": "708965.70670680",
+      "final_nav": "671453.31354020",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": true,
-        "latched_on": "2021-05-21",
-        "nav": "708965.70670680",
-        "peak_nav": "1174088.07579080",
-        "reason": "DRAWDOWN 0.3514926353425739580662145078 >= 0.35"
+        "latched_on": "2021-06-07",
+        "nav": "689780.90957010",
+        "peak_nav": "1182886.56807900",
+        "reason": "DRAWDOWN 0.3539834383180985688332460742 >= 0.35"
       },
       "label": "H2",
       "metrics": {
-        "cagr": "-0.05582395",
+        "cagr": "-0.06435741",
         "display_float64": {
-          "cagr": -0.05582395233855007,
-          "hit_rate": 0.3941138835572617,
-          "max_drawdown": 0.4437762690273996,
-          "sharpe": -0.6550949527217832,
-          "total_return": -0.2910342932932,
-          "turnover_annualized": 3.6294697034484407
+          "cagr": -0.06435741285169792,
+          "hit_rate": 0.39283429302623163,
+          "max_drawdown": 0.46780765544716574,
+          "sharpe": -0.8683524903851326,
+          "total_return": -0.3285466864598,
+          "turnover_annualized": 3.5041829541403424
         },
-        "hit_rate": "0.39411388",
-        "max_drawdown": "0.44377627",
-        "n_fills": 1281,
+        "hit_rate": "0.39283429",
+        "max_drawdown": "0.46780766",
+        "n_fills": 128,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.65509495",
-        "total_return": "-0.29103429",
-        "turnover_annualized": "3.62946970"
+        "sharpe": "-0.86835249",
+        "total_return": "-0.32854669",
+        "turnover_annualized": "3.50418295"
       },
-      "n_fills": 1281,
-      "n_orders": 1281,
+      "n_fills": 128,
+      "n_orders": 128,
       "n_sessions": 1564,
-      "run_id": "bakeoff-H2-2x",
+      "run_id": "bakeoff-H2-2x-overlay",
       "spec_hash": "66595bea68eae7d5464d82450f771fc945268b3a720c7e62af9921f77a361d0c",
-      "spec_id": "h2-cs-momentum-v0"
+      "spec_id": "h2-cs-momentum-v0",
+      "two_x_mode": "same_tape_fee_overlay",
+      "windows": {
+        "eval": {
+          "cagr": "-0.06435741",
+          "display_float64": {
+            "cagr": -0.06435741285169792,
+            "hit_rate": 0.39283429302623163,
+            "max_drawdown": 0.46780765544716574,
+            "sharpe": -0.8683524903851326,
+            "total_return": -0.3285466864598,
+            "turnover_annualized": 3.5041829541403424
+          },
+          "hit_rate": "0.39283429",
+          "max_drawdown": "0.46780766",
+          "n_fills": 128,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.86835249",
+          "total_return": "-0.32854669",
+          "turnover_annualized": "3.50418295"
+        },
+        "holdout": {
+          "cagr": "-0.04541092",
+          "display_float64": {
+            "cagr": -0.04541092193626926,
+            "hit_rate": 0.47398843930635837,
+            "max_drawdown": 0.17366342722083614,
+            "sharpe": -1.351318016819723,
+            "total_return": -0.088121765950774,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.47398844",
+          "max_drawdown": "0.17366343",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-1.35131802",
+          "total_return": "-0.08812177",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.07251067",
+          "display_float64": {
+            "cagr": -0.07251067093030868,
+            "hit_rate": 0.35282837967401726,
+            "max_drawdown": 0.3886419974739845,
+            "sharpe": -0.7524725371093745,
+            "total_return": -0.2596881632598,
+            "turnover_annualized": 4.784344346666547
+          },
+          "hit_rate": "0.35282838",
+          "max_drawdown": "0.38864200",
+          "n_fills": 128,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.75247254",
+          "total_return": "-0.25968816",
+          "turnover_annualized": "4.78434435"
+        }
+      }
     },
     "H3_1x": {
       "adverse_bps": 5,
       "cost_bps": 10,
       "cost_multiple": "1x",
       "family": "H3_REVERSAL",
-      "final_nav": "564680.80192180",
+      "final_nav": "597507.59659960",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": true,
         "latched_on": "2019-05-15",
-        "nav": "564680.80192180",
-        "peak_nav": "1060910.59982180",
-        "reason": "DRAWDOWN 0.3659405427443836161277583096 >= 0.35"
+        "nav": "597507.59659960",
+        "peak_nav": "1055168.88699960",
+        "reason": "DRAWDOWN 0.3532924101007050905681970806 >= 0.35"
       },
       "label": "H3",
       "metrics": {
-        "cagr": "-0.09103173",
+        "cagr": "-0.08241310",
         "display_float64": {
-          "cagr": -0.09103173353631244,
-          "hit_rate": 0.4708893154190659,
-          "max_drawdown": 0.5872168449487092,
-          "sharpe": -0.4720349534239395,
-          "total_return": -0.4353191980782,
-          "turnover_annualized": 17.476176238907673
+          "cagr": -0.08241309848600958,
+          "hit_rate": 0.47472808701215613,
+          "max_drawdown": 0.5576727142450544,
+          "sharpe": -0.45757472967414176,
+          "total_return": -0.4024924034004,
+          "turnover_annualized": 17.032796477837643
         },
-        "hit_rate": "0.47088932",
-        "max_drawdown": "0.58721684",
-        "n_fills": 709,
+        "hit_rate": "0.47472809",
+        "max_drawdown": "0.55767271",
+        "n_fills": 305,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.47203495",
-        "total_return": "-0.43531920",
-        "turnover_annualized": "17.47617624"
+        "sharpe": "-0.45757473",
+        "total_return": "-0.40249240",
+        "turnover_annualized": "17.03279648"
       },
-      "n_fills": 709,
-      "n_orders": 709,
+      "n_fills": 305,
+      "n_orders": 305,
       "n_sessions": 1564,
       "run_id": "bakeoff-H3-1x",
       "spec_hash": "cad30f9295536909b9644f32c06965972cc9b53a542c519248051dd4b54722a5",
-      "spec_id": "h3-reversal-2to5d-v0"
+      "spec_id": "h3-reversal-2to5d-v0",
+      "two_x_mode": null,
+      "windows": {
+        "eval": {
+          "cagr": "-0.08241310",
+          "display_float64": {
+            "cagr": -0.08241309848600958,
+            "hit_rate": 0.47472808701215613,
+            "max_drawdown": 0.5576727142450544,
+            "sharpe": -0.45757472967414176,
+            "total_return": -0.4024924034004,
+            "turnover_annualized": 17.032796477837643
+          },
+          "hit_rate": "0.47472809",
+          "max_drawdown": "0.55767271",
+          "n_fills": 305,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.45757473",
+          "total_return": "-0.40249240",
+          "turnover_annualized": "17.03279648"
+        },
+        "holdout": {
+          "cagr": "-0.15344533",
+          "display_float64": {
+            "cagr": -0.15344533396450488,
+            "hit_rate": 0.45857418111753373,
+            "max_drawdown": 0.44781743638786675,
+            "sharpe": -0.9898146248954607,
+            "total_return": -0.2815452846810718,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.45857418",
+          "max_drawdown": "0.44781744",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.98981462",
+          "total_return": "-0.28154528",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.04263191",
+          "display_float64": {
+            "cagr": -0.04263191048231638,
+            "hit_rate": 0.48322147651006714,
+            "max_drawdown": 0.4576841546142781,
+            "sharpe": -0.18738701339550373,
+            "total_return": -0.1597289579004,
+            "turnover_annualized": 23.377811013054558
+          },
+          "hit_rate": "0.48322148",
+          "max_drawdown": "0.45768415",
+          "n_fills": 305,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.18738701",
+          "total_return": "-0.15972896",
+          "turnover_annualized": "23.37781101"
+        }
+      }
     },
     "H3_2x": {
       "adverse_bps": 5,
       "cost_bps": 20,
       "cost_multiple": "2x",
       "family": "H3_REVERSAL",
-      "final_nav": "492175.38069460",
+      "final_nav": "517176.72839920",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": true,
-        "latched_on": "2019-04-22",
-        "nav": "492175.38069460",
-        "peak_nav": "1022987.05879180",
-        "reason": "DRAWDOWN 0.3574341060863975024020200826 >= 0.35"
+        "latched_on": "2019-05-15",
+        "nav": "597507.59659960",
+        "peak_nav": "1055168.88699960",
+        "reason": "DRAWDOWN 0.3532924101007050905681970806 >= 0.35"
       },
       "label": "H3",
       "metrics": {
-        "cagr": "-0.11165622",
+        "cagr": "-0.10427446",
         "display_float64": {
-          "cagr": -0.11165622252050778,
-          "hit_rate": 0.4638515674984005,
-          "max_drawdown": 0.6139117298697093,
-          "sharpe": -0.6086028263474057,
-          "total_return": -0.5078246193054,
-          "turnover_annualized": 17.842147723983942
+          "cagr": -0.10427445683053765,
+          "hit_rate": 0.4696097248880358,
+          "max_drawdown": 0.6213424603773628,
+          "sharpe": -0.4996549018971317,
+          "total_return": -0.4828232716008,
+          "turnover_annualized": 18.799987437307006
         },
-        "hit_rate": "0.46385157",
-        "max_drawdown": "0.61391173",
-        "n_fills": 642,
+        "hit_rate": "0.46960972",
+        "max_drawdown": "0.62134246",
+        "n_fills": 305,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.60860283",
-        "total_return": "-0.50782462",
-        "turnover_annualized": "17.84214772"
+        "sharpe": "-0.49965490",
+        "total_return": "-0.48282327",
+        "turnover_annualized": "18.79998744"
       },
-      "n_fills": 642,
-      "n_orders": 642,
+      "n_fills": 305,
+      "n_orders": 305,
       "n_sessions": 1564,
-      "run_id": "bakeoff-H3-2x",
+      "run_id": "bakeoff-H3-2x-overlay",
       "spec_hash": "cad30f9295536909b9644f32c06965972cc9b53a542c519248051dd4b54722a5",
-      "spec_id": "h3-reversal-2to5d-v0"
+      "spec_id": "h3-reversal-2to5d-v0",
+      "two_x_mode": "same_tape_fee_overlay",
+      "windows": {
+        "eval": {
+          "cagr": "-0.10427446",
+          "display_float64": {
+            "cagr": -0.10427445683053765,
+            "hit_rate": 0.4696097248880358,
+            "max_drawdown": 0.6213424603773628,
+            "sharpe": -0.4996549018971317,
+            "total_return": -0.4828232716008,
+            "turnover_annualized": 18.799987437307006
+          },
+          "hit_rate": "0.46960972",
+          "max_drawdown": "0.62134246",
+          "n_fills": 305,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.49965490",
+          "total_return": "-0.48282327",
+          "turnover_annualized": "18.79998744"
+        },
+        "holdout": {
+          "cagr": "-0.17150449",
+          "display_float64": {
+            "cagr": -0.17150449075488503,
+            "hit_rate": 0.45857418111753373,
+            "max_drawdown": 0.49484693236718513,
+            "sharpe": -0.9311079534948746,
+            "total_return": -0.31164777762685547,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.45857418",
+          "max_drawdown": "0.49484693",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.93110795",
+          "total_return": "-0.31164778",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.06641472",
+          "display_float64": {
+            "cagr": -0.06641472317166125,
+            "hit_rate": 0.47555129434324067,
+            "max_drawdown": 0.5359367928412295,
+            "sharpe": -0.26878711770844593,
+            "total_return": -0.2400598261008,
+            "turnover_annualized": 25.432119522637066
+          },
+          "hit_rate": "0.47555129",
+          "max_drawdown": "0.53593679",
+          "n_fills": 305,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.26878712",
+          "total_return": "-0.24005983",
+          "turnover_annualized": "25.43211952"
+        }
+      }
     },
     "SPY_1x": {
       "adverse_bps": 5,
@@ -625,6 +1317,7 @@
         "hit_rate": "0.48112604",
         "max_drawdown": "0.55803490",
         "n_fills": 2,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
@@ -637,55 +1330,219 @@
       "n_sessions": 1564,
       "run_id": "bakeoff-SPY-1x",
       "spec_hash": "ae8fec069b71b301472f7c87e82b6e6af24cbc13c402413f7c621bfdec81bcf2",
-      "spec_id": "bench-spy-buyhold-v0"
+      "spec_id": "bench-spy-buyhold-v0",
+      "two_x_mode": null,
+      "windows": {
+        "eval": {
+          "cagr": "-0.07554013",
+          "display_float64": {
+            "cagr": -0.07554013216213637,
+            "hit_rate": 0.48112603966730644,
+            "max_drawdown": 0.5580349024353314,
+            "sharpe": -0.46592571934221116,
+            "total_return": -0.3751890306446939,
+            "turnover_annualized": 0.1993312308876408
+          },
+          "hit_rate": "0.48112604",
+          "max_drawdown": "0.55803490",
+          "n_fills": 2,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.46592572",
+          "total_return": "-0.37518903",
+          "turnover_annualized": "0.19933123"
+        },
+        "holdout": {
+          "cagr": "-0.13708488",
+          "display_float64": {
+            "cagr": -0.13708487801062832,
+            "hit_rate": 0.4662813102119461,
+            "max_drawdown": 0.43305965867866825,
+            "sharpe": -0.9952471659655329,
+            "total_return": -0.25372247306528256,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.46628131",
+          "max_drawdown": "0.43305966",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.99524717",
+          "total_return": "-0.25372247",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.04067987",
+          "display_float64": {
+            "cagr": -0.04067987365987898,
+            "hit_rate": 0.48897411313518696,
+            "max_drawdown": 0.3936998039349876,
+            "sharpe": -0.20176343242345457,
+            "total_return": -0.15286429626212625,
+            "turnover_annualized": 0.2707646355138543
+          },
+          "hit_rate": "0.48897411",
+          "max_drawdown": "0.39369980",
+          "n_fills": 2,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.20176343",
+          "total_return": "-0.15286430",
+          "turnover_annualized": "0.27076464"
+        }
+      }
     },
     "SPY_2x": {
       "adverse_bps": 5,
       "cost_bps": 20,
       "cost_multiple": "2x",
       "family": "BENCHMARK_SPY",
-      "final_nav": "639440.39088700",
+      "final_nav": "639023.11359180",
       "initial_cash": "1000000.00000000",
       "kill": {
         "latched": false,
         "latched_on": null,
-        "nav": "639440.39088700",
-        "peak_nav": "1118182.83528700",
+        "nav": "640022.08924590",
+        "peak_nav": "1119278.06804590",
         "reason": null
       },
       "label": "SPY",
       "metrics": {
-        "cagr": "-0.07553004",
+        "cagr": "-0.07563082",
         "display_float64": {
-          "cagr": -0.0755300427938399,
+          "cagr": -0.07563082340816082,
           "hit_rate": 0.48112603966730644,
-          "max_drawdown": 0.5579829503820445,
-          "sharpe": -0.4659500246598067,
-          "total_return": -0.3751481991820482,
-          "turnover_annualized": 0.19929943431592095
+          "max_drawdown": 0.5585334034673758,
+          "sharpe": -0.4656560883960296,
+          "total_return": -0.37555595645397233,
+          "turnover_annualized": 0.19957813265880167
         },
         "hit_rate": "0.48112604",
-        "max_drawdown": "0.55798295",
-        "n_fills": 1,
+        "max_drawdown": "0.55853340",
+        "n_fills": 2,
+        "n_obs": 1563,
         "n_sessions": 1564,
         "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
         "rf_used": "BIL",
-        "sharpe": "-0.46595002",
-        "total_return": "-0.37514820",
-        "turnover_annualized": "0.19929943"
+        "sharpe": "-0.46565609",
+        "total_return": "-0.37555596",
+        "turnover_annualized": "0.19957813"
       },
-      "n_fills": 1,
-      "n_orders": 1,
+      "n_fills": 2,
+      "n_orders": 2,
       "n_sessions": 1564,
-      "run_id": "bakeoff-SPY-2x",
+      "run_id": "bakeoff-SPY-2x-overlay",
       "spec_hash": "ae8fec069b71b301472f7c87e82b6e6af24cbc13c402413f7c621bfdec81bcf2",
-      "spec_id": "bench-spy-buyhold-v0"
+      "spec_id": "bench-spy-buyhold-v0",
+      "two_x_mode": "same_tape_fee_overlay",
+      "windows": {
+        "eval": {
+          "cagr": "-0.07563082",
+          "display_float64": {
+            "cagr": -0.07563082340816082,
+            "hit_rate": 0.48112603966730644,
+            "max_drawdown": 0.5585334034673758,
+            "sharpe": -0.4656560883960296,
+            "total_return": -0.37555595645397233,
+            "turnover_annualized": 0.19957813265880167
+          },
+          "hit_rate": "0.48112604",
+          "max_drawdown": "0.55853340",
+          "n_fills": 2,
+          "n_obs": 1563,
+          "n_sessions": 1564,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.46565609",
+          "total_return": "-0.37555596",
+          "turnover_annualized": "0.19957813"
+        },
+        "holdout": {
+          "cagr": "-0.13725726",
+          "display_float64": {
+            "cagr": -0.137257258485848,
+            "hit_rate": 0.4662813102119461,
+            "max_drawdown": 0.433556035545594,
+            "sharpe": -0.9945454063581153,
+            "total_return": -0.25401835974339215,
+            "turnover_annualized": 0.0
+          },
+          "hit_rate": "0.46628131",
+          "max_drawdown": "0.43355604",
+          "n_fills": 0,
+          "n_obs": 519,
+          "n_sessions": 520,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.99454541",
+          "total_return": "-0.25401836",
+          "turnover_annualized": "0E-8"
+        },
+        "research": {
+          "cagr": "-0.04072244",
+          "display_float64": {
+            "cagr": -0.04072243902845579,
+            "hit_rate": 0.48897411313518696,
+            "max_drawdown": 0.3940686432227089,
+            "sharpe": -0.20157685503752845,
+            "total_return": -0.15301443129509887,
+            "turnover_annualized": 0.27106870358476226
+          },
+          "hit_rate": "0.48897411",
+          "max_drawdown": "0.39406864",
+          "n_fills": 2,
+          "n_obs": 1043,
+          "n_sessions": 1044,
+          "rf_declaration": "Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).",
+          "rf_used": "BIL",
+          "sharpe": "-0.20157686",
+          "total_return": "-0.15301443",
+          "turnover_annualized": "0.27106870"
+        }
+      }
     }
   },
   "sharpe_rf": "BIL daily total return (fixture)",
-  "summary_sha256": "949bdeb5a65af8af26620b7c502aa864568c152149e2889cb08977846e30dcd2",
+  "summary_sha256": "d52d966b03097bd53c4156d930b83b4a4cf505cee74bbeb94f6159c82c5cb7c2",
   "universe_sha256": "ffd654a4e707717df26cd0ae4532dad0f1ef3e3b5e64514cecbee357c9850cac",
   "venue": "LOCAL_SIM",
   "version": "0.1.0",
-  "vol_targeting": "scale-down only, cap 100%"
+  "versus": {
+    "H1": {
+      "cagr_minus_cash": -0.10445739166288222,
+      "cagr_minus_ew": -0.06089019005440628,
+      "cagr_minus_spy": -0.009346759927080756
+    },
+    "H2": {
+      "cagr_minus_cash": -0.07971039105910749,
+      "cagr_minus_ew": -0.03614318945063155,
+      "cagr_minus_spy": 0.015400240676693974
+    },
+    "H3": {
+      "cagr_minus_cash": -0.10198359805967468,
+      "cagr_minus_ew": -0.05841639645119874,
+      "cagr_minus_spy": -0.006872966323873214
+    }
+  },
+  "vol_targeting": "scale-down only, cap 100%",
+  "windows": {
+    "eval": {
+      "end": "2023-12-29",
+      "start": "2018-01-02"
+    },
+    "holdout": {
+      "end": "2023-12-29",
+      "start": "2022-01-03"
+    },
+    "research": {
+      "end": "2021-12-31",
+      "start": "2018-01-02"
+    }
+  }
 }

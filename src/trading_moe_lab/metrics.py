@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from trading_moe_lab.bars import BarSet, daily_returns
-from trading_moe_lab.money import D, ONE, ZERO, decimal_power, q_money
+from trading_moe_lab.bars import BarSet
+from trading_moe_lab.money import D, ONE, ZERO, bps_to_fraction, decimal_power, q_money
 
 TRADING_DAYS = D(252)
 RF_DECLARATION = (
@@ -120,6 +121,84 @@ def total_return(nav: list[tuple[str, str]]) -> Decimal | None:
     return (b / a) - ONE
 
 
+def slice_nav(nav: list[tuple[str, str]], start: str, end: str) -> list[tuple[str, str]]:
+    return [(d, v) for d, v in nav if start <= d <= end]
+
+
+def slice_fills(fills: list[dict[str, Any]], start: str, end: str) -> list[dict[str, Any]]:
+    return [f for f in fills if start <= str(f.get("session", "")) <= end]
+
+
+def same_tape_fee_overlay(
+    nav: list[tuple[str, str]],
+    fills: list[dict[str, Any]],
+    extra_bps: int,
+) -> list[tuple[str, str]]:
+    """Official 2x: identical 1x fills, extra cash fee of `extra_bps` on notional.
+
+    Positions are unchanged. Extra fees accumulate in cash, so restated NAV is
+    monotone non-increasing vs the 1x tape (bit-stable Decimal).
+    """
+    extra_by: dict[str, Decimal] = {}
+    for f in fills:
+        extra = q_money(D(f["qty"]) * D(f["price"]) * bps_to_fraction(extra_bps))
+        sess = str(f["session"])
+        extra_by[sess] = q_money(extra_by.get(sess, ZERO) + extra)
+    cum = ZERO
+    out: list[tuple[str, str]] = []
+    for d, v in nav:
+        cum = q_money(cum + extra_by.get(d, ZERO))
+        restated = q_money(D(v) - cum)
+        out.append((d, str(restated)))
+    return out
+
+
+def _norm_cdf(x: float) -> float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def _norm_ppf(p: float) -> float:
+    """Beasley-Springer-Moro-style inverse CDF (central/tail rational approx)."""
+    if p <= 0.0:
+        return -8.0
+    if p >= 1.0:
+        return 8.0
+    if p < 0.5:
+        return -_norm_ppf(1.0 - p)
+    t = math.sqrt(-2.0 * math.log(max(1e-16, 1.0 - p)))
+    c0, c1, c2 = 2.515517, 0.802853, 0.010328
+    d1, d2, d3 = 1.432788, 0.189269, 0.001308
+    return t - (c0 + c1 * t + c2 * t * t) / (1.0 + d1 * t + d2 * t * t + d3 * t * t * t)
+
+
+def deflated_sharpe_prob(sr: float | None, n_obs: int, n_trials: int) -> float | None:
+    """Bailey / Borwein / López de Prado Deflated Sharpe *probability* (not a SR).
+
+    Gaussian SR variance. ``n_trials`` is the pre-registered family count on the
+    bake-off (or the research ledger size). This is a multiple-testing haircut,
+    not a claim of skill.
+    """
+    if sr is None or n_obs < 3 or n_trials < 1:
+        return None
+    sigma = math.sqrt((1.0 + 0.5 * sr * sr) / float(n_obs - 1))
+    if sigma <= 0:
+        return None
+    if n_trials == 1:
+        sr0 = 0.0
+    else:
+        gamma = 0.5772156649015329
+        z1 = _norm_ppf(1.0 - 1.0 / n_trials)
+        z2 = _norm_ppf(1.0 - 1.0 / (n_trials * math.e))
+        sr0 = sigma * ((1.0 - gamma) * z1 + gamma * z2)
+    return _norm_cdf((sr - sr0) / sigma)
+
+
+def cagr_gap(a: Decimal | None, b: Decimal | None) -> Decimal | None:
+    if a is None or b is None:
+        return None
+    return a - b
+
+
 def metrics_bundle(
     nav: list[tuple[str, str]],
     fills: list[dict[str, Any]],
@@ -144,6 +223,7 @@ def metrics_bundle(
         "turnover_annualized": fmt(to),
         "total_return": fmt(tr),
         "n_sessions": len(nav),
+        "n_obs": max(0, len(nav) - 1),
         "n_fills": len(fills),
         "rf_declaration": RF_DECLARATION,
         "rf_used": "BIL" if rf is not None else "ZERO",
@@ -156,3 +236,13 @@ def metrics_bundle(
             "total_return": None if tr is None else float(tr),
         },
     }
+
+
+def windowed_metrics(
+    nav: list[tuple[str, str]],
+    fills: list[dict[str, Any]],
+    bars: BarSet,
+    start: str,
+    end: str,
+) -> dict[str, Any]:
+    return metrics_bundle(slice_nav(nav, start, end), slice_fills(fills, start, end), bars)

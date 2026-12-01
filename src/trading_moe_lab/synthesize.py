@@ -15,9 +15,23 @@ from pathlib import Path
 
 from trading_moe_lab.hashes import sha256_file, sha256_text
 from trading_moe_lab.money import q_price
+from trading_moe_lab.protocol_knobs import (
+    ADVERSE_BPS,
+    BPS_1X,
+    BPS_2X,
+    EVAL_END,
+    EVAL_START,
+    HOLDOUT_END,
+    HOLDOUT_START,
+    INITIAL_CASH,
+    PROTOCOL_VERSION,
+    RESEARCH_END,
+    RESEARCH_START,
+    SEED,
+)
 
-FIXTURE_START = date(2018, 1, 2)
-FIXTURE_END = date(2023, 12, 29)
+FIXTURE_START = date.fromisoformat(EVAL_START)
+FIXTURE_END = date.fromisoformat(EVAL_END)
 SYNTH_SEED = "trading-moe-lab-fixture-v0"
 
 # Allowlisted liquid ETFs + two PIT probes (not allowlisted).
@@ -353,6 +367,23 @@ def generate_fixtures(dest: Path) -> dict[str, str]:
     uni_path = dest / "universe.json"
     uni_path.write_text(json.dumps(uni, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     files["universe.json"] = sha256_file(uni_path)
+    spy_n = len((dest / "bars" / "SPY.csv").read_text(encoding="utf-8").splitlines()) - 1
+    manifest = {
+        "protocol_version": PROTOCOL_VERSION,
+        "eval_window": {"start": EVAL_START, "end": EVAL_END},
+        "research_window": {"start": RESEARCH_START, "end": RESEARCH_END},
+        "holdout_window": {"start": HOLDOUT_START, "end": HOLDOUT_END},
+        "initial_cash": INITIAL_CASH,
+        "seed": SEED,
+        "cost": {"bps_1x": BPS_1X, "bps_2x": BPS_2X, "adverse_bps": ADVERSE_BPS},
+        "n_spy_sessions": spy_n,
+        "allowlisted": [m["symbol"] for m in MEMBERS if m.get("allowlisted")],
+        "pit_probes": [m["symbol"] for m in MEMBERS if not m.get("allowlisted")],
+        "note": "ATD must consume these bars and knobs. See bakeoff/PROTOCOL.md.",
+    }
+    man_path = dest / "manifest.json"
+    man_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    files["manifest.json"] = sha256_file(man_path)
     digest = {
         "algorithm": "sha256",
         "seed": SYNTH_SEED,

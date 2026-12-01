@@ -10,6 +10,9 @@ class MomentumExpert:
     role = "MomentumExpert"
 
     def propose(self, ctx: ResearchContext) -> list[Proposal]:
+        feat = ctx.features or {}
+        spread = feat.get("spy_efa_12m_spread")
+        spy12 = feat.get("spy_12m_tr")
         out = [
             Proposal(
                 expert_role=self.role,
@@ -18,7 +21,8 @@ class MomentumExpert:
                 rationale=(
                     "Relative momentum between SPY and EFA plus absolute momentum vs BIL. "
                     "Crash sleeve is TLT if its 12m beats bills. Method follows Antonacci GEM "
-                    "as a recipe, not as evidence that the edge exists on these fixtures."
+                    f"as a recipe, not as evidence that the edge exists. Research-window "
+                    f"SPY 12m TR={spy12}, SPY-EFA spread={spread}."
                 ),
                 spec_draft=h1_mapping(),
             ),
@@ -26,7 +30,10 @@ class MomentumExpert:
                 expert_role=self.role,
                 title="H2 cross-sectional momentum frozen",
                 family="H2_CS_MOMENTUM",
-                rationale="Top-2 12-month TR among a liquid ETF sleeve, absolute filter vs BIL.",
+                rationale=(
+                    "Top-2 12-month TR among a liquid ETF sleeve, absolute filter vs BIL. "
+                    f"Research-window SPY 12m={spy12}."
+                ),
                 spec_draft=h2_mapping(),
             ),
         ]

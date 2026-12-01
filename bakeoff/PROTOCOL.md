@@ -1,4 +1,4 @@
-# Bake-off protocol v0
+# Bake-off protocol v1.1.0
 
 This is the comparison contract between **trading-moe-lab** (this repo) and an
 internal desk (**autonomous-trading-desk / ATD**). Humans A/B the two systems
@@ -20,6 +20,8 @@ system beats the other.
 | Universe + PIT dates | `bakeoff/fixtures/v0/universe.json` |
 | OHLCV/TR bars | `bakeoff/fixtures/v0/bars/<SYMBOL>.csv` |
 | SHA-256 lockfile | `bakeoff/fixtures/v0/digests.json` |
+| Knob manifest | `bakeoff/fixtures/v0/manifest.json` |
+| summary.json contract | `bakeoff/schemas/summary.v1.json` |
 | Frozen specs | `bakeoff/fixtures/v0/specs/*.json` |
 
 Bars are **synthetic total-return index levels** (dividends economically
@@ -50,8 +52,9 @@ Regimes encoded in the synthesizer (bull / bear / sideways, 2020 crash,
 | Return semantic | `TOTAL_RETURN` |
 | Signal | previous session **close** |
 | Execution | **next session open** |
+| Order days | Rebalance session plus the **next** session only (T+1 buy completion). No daily share-drift churn. |
 | 1x cost | 10 bps of fill notional, one-way, cash fee |
-| 2x cost | 20 bps of fill notional, one-way, cash fee. Share targeting / cash caps use the 2x fee as a conservative bound on **both** 1x and 2x runs so the overlay isolates fees rather than a different share path. |
+| 2x cost | **Official metric:** same-tape fee overlay. Run 1x, then restate NAV by charging an extra 10 bps of fill notional in cash on the **identical fill tape**. Positions do not change, so 2x NAV is monotone ≤ 1x NAV. Do **not** compare a second path-dependent 2x resim. |
 | Adverse | 5 bps vs official open (buy worse / sell worse) |
 | Shares | integers (no fractional) |
 | Money | Decimal, 8 dp, `ROUND_HALF_EVEN` (`float_policy_id=decimal-v0-8dp-half-even`) |
@@ -97,7 +100,10 @@ science is honest.
 
 ## Metrics (required in `summary.json`)
 
-For each family at **1x and 2x** costs:
+Required run keys: `H1_1x`, `H1_2x`, `H2_1x`, `H2_2x`, `H3_1x`, `H3_2x`,
+`SPY_1x`, `EW_1x`, `CASH_1x`. (`*_2x` uses the same-tape overlay.)
+
+For each run:
 
 - `cagr` (365.25-day year, from NAV path)
 - `max_drawdown` (peak-to-trough of NAV)
@@ -106,10 +112,24 @@ For each family at **1x and 2x** costs:
 - `turnover_annualized` (`sum(qty*price)/avg(NAV) * 252/n`)
 - `total_return`
 - `final_nav`
-- vs SPY, vs equal-weight universe, vs cash (compare the benchmark runs)
+- `windows.research` / `windows.holdout` / `windows.eval` — same metrics on the
+  pre-registered slices (holdout is **reported**, not used for spec selection
+  in this bake-off)
+- `versus` at summary level: H1/H2/H3 CAGR minus SPY, EW, and cash (1x)
+- `multiple_testing.deflated_sharpe_prob` — Bailey DSR probability with N=3
+  pre-registered families (haircut, not a winner)
 
 Engine state is Decimal. `display_float64` is reporting-only and must not be
 fed back into fills.
+
+`cost_model.two_x_mode` must be `same_tape_fee_overlay`. Knobs live in
+`src/trading_moe_lab/protocol_knobs.py` (code) and `manifest.json` (fixture).
+
+Machine diff (does not pick a winner):
+
+```bash
+python3 tmoe compare --ours bakeoff/results/summary.json --theirs path/to/atd/summary.json
+```
 
 ## How to run this lab offline (< 5 minutes, no tokens)
 
@@ -119,6 +139,7 @@ From the repo root, no network:
 python3 bakeoff/run_bakeoff.py
 # or
 python3 tmoe run-bakeoff
+python3 tmoe run-research --offline
 ```
 
 Writes:
@@ -138,12 +159,16 @@ python3 -m unittest discover -s tests -v
 
 1. Run this lab as above. Keep `bakeoff/results/summary.json`.
 2. Point ATD at `bakeoff/fixtures/v0` (same bars, same knobs).
-3. Export ATD `summary.json` with the same metric keys.
+3. Export ATD `summary.json` with the keys in `bakeoff/schemas/summary.v1.json`.
+   Diff with `python3 tmoe compare --ours bakeoff/results/summary.json --theirs <atd>`.
 4. Paste both blobs into `bakeoff/COMPARE.md`.
 5. Do **not** retune either system after seeing the other's numbers.
 6. Holdout windows inside each system's **research** process remain one-use
-   and are **not** the bake-off eval window. Bake-off eval is pre-registered
-   on the full fixture range.
+   and are **not** used to select specs. This lab's MoE sees **research-window
+   bars only** (through 2021-12-31). Bake-off eval is pre-registered on the
+   full fixture range; holdout metrics are reported for honesty.
+7. Confirm `digests_sha256`, `float_policy_id`, `initial_cash`, and
+   `cost_model.two_x_mode` match before reading CAGRs.
 
 ## What this protocol does not do
 

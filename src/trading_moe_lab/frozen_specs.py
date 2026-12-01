@@ -2,6 +2,20 @@
 
 from __future__ import annotations
 
+from trading_moe_lab.protocol_knobs import (
+    ADVERSE_BPS,
+    BENCHMARK,
+    BPS_1X,
+    BPS_2X,
+    CASH_VEHICLE,
+    EVAL_END,
+    EVAL_START,
+    HOLDOUT_END,
+    HOLDOUT_START,
+    RESEARCH_END,
+    RESEARCH_START,
+    SEED,
+)
 from trading_moe_lab.spec import ExperimentSpec, spec_from_mapping
 
 COMMON = {
@@ -10,13 +24,13 @@ COMMON = {
     "return_semantic": "TOTAL_RETURN",
     "signal_timing": "PREV_CLOSE",
     "execution_timing": "NEXT_OPEN",
-    "cash_vehicle": "BIL",
-    "benchmark": "SPY",
-    "seed": 42,
-    "cost": {"bps_1x": 10, "bps_2x": 20, "adverse_bps": 5, "partial_fill_per_mille": 0},
-    "research_window": {"start": "2018-01-02", "end": "2021-12-31"},
-    "holdout_window": {"start": "2022-01-03", "end": "2023-12-29"},
-    "eval_window": {"start": "2018-01-02", "end": "2023-12-29"},
+    "cash_vehicle": CASH_VEHICLE,
+    "benchmark": BENCHMARK,
+    "seed": SEED,
+    "cost": {"bps_1x": BPS_1X, "bps_2x": BPS_2X, "adverse_bps": ADVERSE_BPS, "partial_fill_per_mille": 0},
+    "research_window": {"start": RESEARCH_START, "end": RESEARCH_END},
+    "holdout_window": {"start": HOLDOUT_START, "end": HOLDOUT_END},
+    "eval_window": {"start": EVAL_START, "end": EVAL_END},
 }
 
 

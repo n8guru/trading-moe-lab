@@ -12,10 +12,31 @@ from trading_moe_lab.bars import load_barset
 from trading_moe_lab.charts import write_png, write_svg
 from trading_moe_lab.engine import run_engine
 from trading_moe_lab.frozen_specs import frozen_specs, write_frozen_specs
-from trading_moe_lab.hashes import sha256_file, sha256_json, sha256_text
-from trading_moe_lab.metrics import metrics_bundle
+from trading_moe_lab.hashes import sha256_file, sha256_json
+from trading_moe_lab.metrics import (
+    deflated_sharpe_prob,
+    metrics_bundle,
+    same_tape_fee_overlay,
+    windowed_metrics,
+)
 from trading_moe_lab.money import FLOAT_POLICY_ID
 from trading_moe_lab.paths import default_fixtures, repo_root
+from trading_moe_lab.protocol_knobs import (
+    BPS_1X,
+    BPS_2X,
+    EVAL_END,
+    EVAL_START,
+    HOLDOUT_END,
+    HOLDOUT_START,
+    INITIAL_CASH,
+    PRE_REGISTERED_FAMILIES,
+    PROTOCOL_VERSION,
+    RESEARCH_END,
+    RESEARCH_START,
+    TWO_X_MODE,
+    cost_block,
+    windows as protocol_windows,
+)
 from trading_moe_lab.store import Store
 from trading_moe_lab.universe import load_universe
 
@@ -51,47 +72,89 @@ def run_bakeoff(
     nav_chart: dict[str, list[tuple[str, float]]] = {}
 
     for label, spec in specs.items():
-        for multiple in ("1x", "2x"):
-            run_id = f"bakeoff-{label}-{multiple}"
-            result = run_engine(spec, bars, universe, store, run_id=run_id, cost_multiple=multiple)
-            mets = metrics_bundle(result.nav, result.fills, bars)
-            key = f"{label}_{multiple}"
-            runs[key] = {
-                "label": label,
-                "spec_id": spec.spec_id,
-                "spec_hash": spec.spec_hash(),
-                "family": spec.family,
-                "cost_multiple": multiple,
-                "cost_bps": spec.cost_bps(multiple),
-                "adverse_bps": spec.cost.adverse_bps,
-                "metrics": mets,
-                "final_nav": result.final_nav,
-                "initial_cash": result.initial_cash,
-                "n_sessions": result.n_sessions,
-                "n_orders": len(result.orders),
-                "n_fills": len(result.fills),
-                "kill": result.kill,
-                "run_id": run_id,
-            }
-            if multiple == "1x":
-                nav_chart[label] = _float_nav(result.nav)
-            store.register_trial(
-                trial_id=run_id,
-                spec_hash=spec.spec_hash(),
-                spec_json=spec.canonical_json(),
-                family=spec.family,
-                status="REGISTERED",
-                split="bakeoff_eval",
-                source="run_bakeoff",
-                notes=f"pre-registered bake-off {multiple}",
-                metrics=mets,
-            )
+        run_id = f"bakeoff-{label}-1x"
+        result = run_engine(spec, bars, universe, store, run_id=run_id, cost_multiple="1x")
+        mets = metrics_bundle(result.nav, result.fills, bars)
+        win = {
+            "eval": mets,
+            "research": windowed_metrics(result.nav, result.fills, bars, RESEARCH_START, RESEARCH_END),
+            "holdout": windowed_metrics(result.nav, result.fills, bars, HOLDOUT_START, HOLDOUT_END),
+        }
+        key = f"{label}_1x"
+        runs[key] = {
+            "label": label,
+            "spec_id": spec.spec_id,
+            "spec_hash": spec.spec_hash(),
+            "family": spec.family,
+            "cost_multiple": "1x",
+            "cost_bps": spec.cost_bps("1x"),
+            "adverse_bps": spec.cost.adverse_bps,
+            "two_x_mode": None,
+            "metrics": mets,
+            "windows": win,
+            "final_nav": result.final_nav,
+            "initial_cash": result.initial_cash,
+            "n_sessions": result.n_sessions,
+            "n_orders": len(result.orders),
+            "n_fills": len(result.fills),
+            "kill": result.kill,
+            "run_id": run_id,
+        }
+        nav_chart[label] = _float_nav(result.nav)
+        store.register_trial(
+            trial_id=run_id,
+            spec_hash=spec.spec_hash(),
+            spec_json=spec.canonical_json(),
+            family=spec.family,
+            status="REGISTERED",
+            split="bakeoff_eval",
+            source="run_bakeoff",
+            notes="pre-registered bake-off 1x",
+            metrics=mets,
+        )
+        overlay_nav = same_tape_fee_overlay(result.nav, result.fills, BPS_2X - BPS_1X)
+        overlay_mets = metrics_bundle(overlay_nav, result.fills, bars)
+        overlay_win = {
+            "eval": overlay_mets,
+            "research": windowed_metrics(overlay_nav, result.fills, bars, RESEARCH_START, RESEARCH_END),
+            "holdout": windowed_metrics(overlay_nav, result.fills, bars, HOLDOUT_START, HOLDOUT_END),
+        }
+        key2 = f"{label}_2x"
+        runs[key2] = {
+            "label": label,
+            "spec_id": spec.spec_id,
+            "spec_hash": spec.spec_hash(),
+            "family": spec.family,
+            "cost_multiple": "2x",
+            "cost_bps": spec.cost_bps("2x"),
+            "adverse_bps": spec.cost.adverse_bps,
+            "two_x_mode": TWO_X_MODE,
+            "metrics": overlay_mets,
+            "windows": overlay_win,
+            "final_nav": overlay_nav[-1][1] if overlay_nav else result.final_nav,
+            "initial_cash": result.initial_cash,
+            "n_sessions": len(overlay_nav),
+            "n_orders": len(result.orders),
+            "n_fills": len(result.fills),
+            "kill": result.kill,
+            "run_id": f"bakeoff-{label}-2x-overlay",
+        }
+        store.register_trial(
+            trial_id=f"bakeoff-{label}-2x-overlay",
+            spec_hash=spec.spec_hash(),
+            spec_json=spec.canonical_json(),
+            family=spec.family,
+            status="REGISTERED",
+            split="bakeoff_eval",
+            source="run_bakeoff",
+            notes="pre-registered bake-off 2x same-tape overlay",
+            metrics=overlay_mets,
+        )
 
     # Honest default outcomes for frozen families (science, not marketing).
     def _outcome(label: str) -> str:
         row_1 = runs[f"{label}_1x"]["metrics"]["display_float64"]
         row_2 = runs[f"{label}_2x"]["metrics"]["display_float64"]
-        spy = runs["SPY_1x"]["metrics"]["display_float64"]["cagr"]
         c1 = row_1.get("cagr")
         c2 = row_2.get("cagr")
         if label == "H3":
@@ -108,35 +171,63 @@ def run_bakeoff(
 
     outcomes = {lab: _outcome(lab) for lab in ("H1", "H2", "H3")}
 
+    def _cagr_gap(label: str, bench: str) -> float | None:
+        a = runs[f"{label}_1x"]["metrics"]["display_float64"].get("cagr")
+        b = runs[f"{bench}_1x"]["metrics"]["display_float64"].get("cagr")
+        if a is None or b is None:
+            return None
+        return float(a) - float(b)
+
+    versus = {
+        lab: {
+            "cagr_minus_spy": _cagr_gap(lab, "SPY"),
+            "cagr_minus_ew": _cagr_gap(lab, "EW"),
+            "cagr_minus_cash": _cagr_gap(lab, "CASH"),
+        }
+        for lab in ("H1", "H2", "H3")
+    }
+    dsr = {}
+    for key, row in runs.items():
+        sh = row["metrics"]["display_float64"].get("sharpe")
+        n_obs = int(row["metrics"].get("n_obs") or 0)
+        prob = deflated_sharpe_prob(sh, n_obs, PRE_REGISTERED_FAMILIES)
+        dsr[key] = None if prob is None else round(prob, 8)
+
     write_svg(out_dir / "equity_curve.svg", nav_chart, "LOCAL_SIM NAV (1x costs) — fixture v0")
     write_png(out_dir / "equity_curve.png", nav_chart, "LOCAL_SIM NAV (1x costs)")
 
     summary = {
         "lab": "trading-moe-lab",
+        "protocol_version": PROTOCOL_VERSION,
         "version": __version__,
         "venue": "LOCAL_SIM",
         "claim": (
             "Reproducible competitor artifact. This file is not a claim that the lab beats "
-            "autonomous-trading-desk / ATD. Humans paste ATD summary.json into COMPARE.md."
+            "autonomous-trading-desk / ATD. Humans paste ATD summary.json into COMPARE.md "
+            "or run `python3 tmoe compare --ours ... --theirs ...`."
         ),
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "float_policy_id": FLOAT_POLICY_ID,
         "fixtures_dir": str(fixtures_dir),
         "digests_sha256": sha256_file(fixtures_dir / "digests.json"),
         "universe_sha256": sha256_file(fixtures_dir / "universe.json"),
-        "initial_cash": "1000000.00",
-        "date_range": {"start": "2018-01-02", "end": "2023-12-29"},
+        "initial_cash": INITIAL_CASH,
+        "date_range": {"start": EVAL_START, "end": EVAL_END},
+        "windows": protocol_windows(),
         "return_semantic": "TOTAL_RETURN",
-        "cost_model": {
-            "bps_1x": 10,
-            "bps_2x": 20,
-            "adverse_bps": 5,
-            "fee_on": "one-way fill notional",
-            "adverse_on": "open (+buy / -sell)",
-            "settlement": "T+1 cash, no same-day reuse of sell proceeds",
-        },
+        "cost_model": cost_block(),
         "sharpe_rf": "BIL daily total return (fixture)",
         "vol_targeting": "scale-down only, cap 100%",
+        "multiple_testing": {
+            "pre_registered_families": PRE_REGISTERED_FAMILIES,
+            "deflated_sharpe_prob": dsr,
+            "note": (
+                "DSR is Bailey/Borwein/López de Prado probability that observed Sharpe exceeds "
+                "the expected max under N=3 pre-registered families (Gaussian SR variance). "
+                "It is a haircut, not a skill claim. Research-ledger trials are counted separately."
+            ),
+        },
+        "versus": versus,
         "runs": runs,
         "outcomes": outcomes,
         "audit_tip": store.audit_tip(),
@@ -167,7 +258,9 @@ def _markdown_report(summary: dict[str, Any]) -> str:
         f"- Fixtures digest file: `{summary['digests_sha256']}`",
         f"- Eval window: {summary['date_range']['start']} .. {summary['date_range']['end']}",
         f"- Initial cash: {summary['initial_cash']}",
+        f"- Protocol: `{summary.get('protocol_version')}`",
         f"- Costs: {summary['cost_model']['bps_1x']} bps 1x / {summary['cost_model']['bps_2x']} bps 2x + {summary['cost_model']['adverse_bps']} bps adverse",
+        f"- 2x mode: `{summary['cost_model'].get('two_x_mode')}` (same 1x fills, extra cash fee)",
         f"- Sharpe RF: {summary['sharpe_rf']}",
         f"- Return semantic: {summary['return_semantic']}",
         "",
@@ -203,7 +296,7 @@ def _markdown_report(summary: dict[str, Any]) -> str:
             "See `bakeoff/PROTOCOL.md`. Labeled equity curve: `equity_curve.svg` (PNG is a compact unlabeled companion).",
             "",
             "H3 high turnover plus costs is pre-registered INCONCLUSIVE. H1/H2 INCONCLUSIVE on this synthetic panel is an honest result, not a product failure.",
-            "The 1x vs 2x fee overlay can diverge slightly in share count because T+1 leftover cash after fees feeds the next cap; do not assume 2x NAV is monotone in every family.",
+            "Official 2x is a same-tape fee overlay (identical fills, +10 bps extra cash fee), so 2x NAV cannot exceed 1x NAV.",
             "",
         ]
     )

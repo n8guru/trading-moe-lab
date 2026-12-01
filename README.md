@@ -36,6 +36,7 @@ python3 tmoe init
 python3 tmoe run-sim --spec bakeoff/fixtures/v0/specs/h1-dual-momentum-v0.json --cost 1x
 python3 tmoe run-research --offline
 python3 tmoe run-bakeoff
+python3 tmoe compare --ours bakeoff/results/summary.json --theirs path/to/atd/summary.json
 ```
 
 ## Layout
@@ -58,7 +59,10 @@ Runtime third-party dependencies: **none**. SQLite WAL + `decimal` + `hashlib`.
 - **H3** 2–5 day reversal — tiny quota, expected **INCONCLUSIVE** after costs
 
 Return semantic: fixture closes are **total-return** index levels. Costs:
-10 bps 1x / 20 bps 2x one-way + 5 bps adverse vs open. Vol targeting
-scale-down only, cap 100%. Cash vehicle: BIL. T+1 cash, long-only, unlevered.
+10 bps 1x / 20 bps 2x one-way + 5 bps adverse vs open. Official 2x is a
+**same-tape fee overlay** (identical 1x fills). Orders only on rebalance
+session plus next session (T+1 buy completion). Vol targeting scale-down
+only, cap 100%. Cash vehicle: BIL. T+1 cash, long-only, unlevered. Protocol
+`1.1.0` — see `bakeoff/PROTOCOL.md`.
 
 Default FAIL / INCONCLUSIVE is an honest success, not a product failure.

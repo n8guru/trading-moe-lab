@@ -9,6 +9,7 @@ from pathlib import Path
 
 from trading_moe_lab import VENUE, __version__
 from trading_moe_lab.bakeoff import run_bakeoff
+from trading_moe_lab.compare import compare_summaries, load_summary, render_markdown
 from trading_moe_lab.bars import load_barset
 from trading_moe_lab.engine import run_engine
 from trading_moe_lab.errors import ConfigError, HoldoutError
@@ -103,8 +104,11 @@ def _cmd_run_research(args: argparse.Namespace) -> int:
         "rejected": report.rejected,
         "critiques": report.critiques,
         "notes": report.notes,
+        "features": report.features,
+        "research_end": report.research_end,
+        "n_research_bars": report.n_research_bars,
         "registry_audit_tip": store.audit_tip(),
-        "claim": "Research produced typed specs only. No orders were placed.",
+        "claim": "Research produced typed specs only. No orders were placed. Experts saw research-window bars only.",
     }
     dest = Path(args.out or (repo_root() / "docs" / "examples" / "research_report.json"))
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -129,6 +133,19 @@ def _cmd_run_bakeoff(args: argparse.Namespace) -> int:
     print(f"bakeoff complete: {summary['outcomes']}")
     print(f"summary: {args.out or (repo_root() / 'bakeoff' / 'results' / 'summary.json')}")
     return 0
+
+
+def _cmd_compare(args: argparse.Namespace) -> int:
+    assert_paper_only()
+    ours = load_summary(args.ours)
+    theirs = load_summary(args.theirs)
+    cmp = compare_summaries(ours, theirs)
+    md = render_markdown(cmp)
+    print(md)
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(cmp, indent=2) + "\n" + md, encoding="utf-8")
+    return 0 if cmp["aligned"] else 1
 
 
 def _cmd_consume_holdout(args: argparse.Namespace) -> int:
@@ -194,6 +211,12 @@ def build_parser() -> argparse.ArgumentParser:
     ho.add_argument("--trial-id", required=True)
     ho.add_argument("--db", default=str(default_var() / "lab.sqlite"))
     ho.set_defaults(func=_cmd_consume_holdout)
+
+    cmp = sub.add_parser("compare", help="diff two summary.json files (lab vs ATD); does not pick a winner")
+    cmp.add_argument("--ours", required=True, help="this lab's summary.json")
+    cmp.add_argument("--theirs", required=True, help="ATD (or other) summary.json")
+    cmp.add_argument("--out", default=None)
+    cmp.set_defaults(func=_cmd_compare)
     return p
 
 

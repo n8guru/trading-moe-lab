@@ -31,6 +31,7 @@ a bug, not a feature.
 
 ## Orchestrator
 
+- Fences experts to **research-window bars only** (through 2021-12-31).
 - Owns budgets: trial count, wall-clock, expert-call ceiling, token ceiling
   (v0 token ceiling is **0** — offline heuristic experts only).
 - Familywise quotas (H3 = 2) for multiple-testing honesty.

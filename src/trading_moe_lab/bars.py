@@ -56,6 +56,17 @@ class BarSet:
             out.append((b.session, b.close))
         return out
 
+    def truncated(self, through: date) -> "BarSet":
+        """Inclusive PIT cut: drop any bar after `through` (research-window fence)."""
+        by: dict[str, tuple[Bar, ...]] = {}
+        for s, series in self.by_symbol.items():
+            by[s] = tuple(b for b in series if b.session <= through)
+        return BarSet(by_symbol=by, digest_ok=self.digest_ok)
+
+    def max_session(self) -> date | None:
+        cal = self.calendar()
+        return cal[-1] if cal else None
+
     def bar_on(self, symbol: str, session: date) -> Bar | None:
         for b in self.by_symbol.get(symbol, ()):
             if b.session == session:

@@ -22,6 +22,8 @@ class ResearchContext:
     prior_proposals: tuple["Proposal", ...]
     family_quotas: dict[str, int]
     family_used: dict[str, int]
+    features: dict[str, Any] = field(default_factory=dict)
+    research_end: str = ""
     notes: str = ""
 
     def __getattribute__(self, name: str):

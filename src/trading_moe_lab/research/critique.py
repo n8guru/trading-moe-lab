@@ -43,6 +43,13 @@ class CritiqueExpert:
                     issues.append(f"universe bias / not allowlisted: {s}")
             if draft.get("venue") not in (None, "LOCAL_SIM", "PAPER"):
                 issues.append("non-sim venue")
+            if (ctx.features or {}).get("holdout_peek"):
+                issues.append("research context includes holdout bars (PIT fence broken)")
+            if params.get("fit_on") in {"holdout", "eval", "full_sample"} or params.get("holdout_fit"):
+                issues.append("params request holdout/eval fitting (one-use holdout abuse)")
+            reb = str(draft.get("rebalance") or "").upper()
+            if p.family in {"H1_DUAL_MOMENTUM", "H2_CS_MOMENTUM"} and reb == "DAILY":
+                issues.append("daily rebalance would churn vs protocol order_days (monthly + T+1)")
             # Multiple-testing: reject extra H3 beyond quota
             if p.family == "H3_REVERSAL":
                 used = ctx.family_used.get("H3_REVERSAL", 0)
@@ -56,7 +63,15 @@ class CritiqueExpert:
 
             reject = bool(issues) and (
                 p.tainted
-                or any("look-ahead" in i or "not PIT" in i or "quota" in i or "allowlisted" in i for i in issues)
+                or any(
+                    "look-ahead" in i
+                    or "not PIT" in i
+                    or "quota" in i
+                    or "allowlisted" in i
+                    or "holdout" in i
+                    or "daily rebalance" in i
+                    for i in issues
+                )
             )
             out.append(
                 Critique(

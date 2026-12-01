@@ -23,7 +23,7 @@ from trading_moe_lab.risk import gate_orders
 from trading_moe_lab.settlement import CashBook
 from trading_moe_lab.spec import ExperimentSpec
 from trading_moe_lab.store import Store
-from trading_moe_lab.strategies import LastTargetCache, target_weights
+from trading_moe_lab.strategies import LastTargetCache, is_rebalance_day, target_weights
 from trading_moe_lab.universe import Universe
 
 INITIAL_CASH_DEFAULT = D("1000000.00")
@@ -223,6 +223,7 @@ def run_engine(
     fills_log: list[dict[str, Any]] = []
     orders_log: list[dict[str, Any]] = []
     rejected: list[str] = []
+    t1_complete_on: date | None = None
 
     store.audit(
         "ENGINE_START",
@@ -270,6 +271,8 @@ def run_engine(
             import json
 
             result = json.loads(existing["result_json"])
+            t1_iso = result.get("t1_complete_on")
+            t1_complete_on = date.fromisoformat(t1_iso) if t1_iso else None
             book.positions = {k: int(v) for k, v in result["positions"].items()}
             book.cash.settled = D(result["cash"]["settled"])
             from trading_moe_lab.settlement import PendingCredit
@@ -291,7 +294,9 @@ def run_engine(
 
         session_orders: list[Order] = []
         session_fills: list[Fill] = []
-        if kill.can_place_orders():
+        reb = is_rebalance_day(session, spec, calendar)
+        is_t1_complete = t1_complete_on == session and not reb
+        if kill.can_place_orders() and (reb or is_t1_complete):
             weights = target_weights(spec, bars, universe, session, calendar, cache)
             desired = _desired_shares(
                 weights,
@@ -312,6 +317,9 @@ def run_engine(
                 spec.cost.adverse_bps,
                 spec.cost.bps_2x,
             )
+            if is_t1_complete:
+                # T+1: only spend newly settled cash; do not start a fresh sell/buy churn.
+                planned = [o for o in planned if o.side == "BUY"]
             gated, reasons = gate_orders(
                 planned,
                 spec=spec,
@@ -330,8 +338,12 @@ def run_engine(
                 session_fills = broker.execute(session_id, session, gated, today)
                 for fill in session_fills:
                     _apply_fill(book, fill, next_sess)
+            if reb:
+                t1_complete_on = next_sess
+            else:
+                t1_complete_on = None
         else:
-            # Frozen: retain positions, no orders.
+            # Frozen, or a holding day between rebalances: retain positions.
             pass
 
         nav_close = _mark(book.positions, closes, book.cash)
@@ -345,6 +357,7 @@ def run_engine(
             "gross": str(gross),
             "n_orders": len(session_orders),
             "n_fills": len(session_fills),
+            "t1_complete_on": t1_complete_on.isoformat() if t1_complete_on else None,
         }
         store.put_session(session_id, run_id, session.isoformat(), payload_hash, result)
         store.put_nav(run_id, session.isoformat(), str(nav_close), str(book.cash.total()), str(gross))

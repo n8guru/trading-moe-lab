@@ -12,10 +12,14 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
+from datetime import date
+
 from trading_moe_lab.bars import BarSet
 from trading_moe_lab.errors import BudgetError
 from trading_moe_lab.hashes import sha256_json
+from trading_moe_lab.protocol_knobs import RESEARCH_END
 from trading_moe_lab.research import Critique, Proposal, ResearchContext
+from trading_moe_lab.research.features import compute_features
 from trading_moe_lab.research.cost_stress import CostStressExpert
 from trading_moe_lab.research.critique import CritiqueExpert
 from trading_moe_lab.research.momentum import MomentumExpert
@@ -53,6 +57,9 @@ class OrchestratorReport:
     expert_calls: int
     elapsed_seconds: float
     notes: list[str]
+    features: dict[str, Any]
+    research_end: str
+    n_research_bars: int
 
 
 class Orchestrator:
@@ -83,11 +90,17 @@ class Orchestrator:
         if self.budget.max_tokens != 0:
             raise BudgetError("v0 orchestrator is offline; max_tokens must be 0")
 
+        research_end = date.fromisoformat(RESEARCH_END)
+        research_bars = bars.truncated(research_end)
+        features = compute_features(research_bars, through=research_end)
+        if features.get("holdout_peek"):
+            raise BudgetError("research bars include holdout; refuse to run experts")
+
         for cycle in range(self.budget.cycles):
             if time.perf_counter() - t0 > self.budget.max_wall_seconds:
                 raise BudgetError("wall-clock budget exhausted")
             ctx = ResearchContext(
-                bars=bars,
+                bars=research_bars,
                 universe=universe,
                 allowlist=allow,
                 cycle=cycle,
@@ -95,7 +108,9 @@ class Orchestrator:
                 prior_proposals=tuple(prior_proposals),
                 family_quotas=dict(self.budget.family_quotas),
                 family_used=dict(family_used),
-                notes="offline heuristic cycle",
+                features=dict(features),
+                research_end=RESEARCH_END,
+                notes="offline heuristic cycle; research-window bars only",
             )
             proposals: list[Proposal] = []
             for ex in self.experts:
@@ -253,6 +268,9 @@ class Orchestrator:
             expert_calls=expert_calls,
             elapsed_seconds=elapsed,
             notes=notes,
+            features=features,
+            research_end=RESEARCH_END,
+            n_research_bars=int(features.get("n_spy_sessions") or 0),
         )
 
     def _accepted_count(self) -> int:

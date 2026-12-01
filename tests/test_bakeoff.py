@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from trading_moe_lab.bakeoff import run_bakeoff
 from trading_moe_lab.bars import load_barset
 from trading_moe_lab.hashes import sha256_file
+from trading_moe_lab.protocol_knobs import ORDER_DAYS, PROTOCOL_VERSION, REQUIRED_SUMMARY_KEYS
 from trading_moe_lab.synthesize import generate_fixtures
 
 from test_engine_invariants import fixtures
@@ -68,6 +69,20 @@ class BakeoffTests(unittest.TestCase):
                 float(summary["runs"]["H1_2x"]["final_nav"]),
                 float(summary["runs"]["H1_1x"]["final_nav"]),
             )
+            self.assertEqual(summary["protocol_version"], PROTOCOL_VERSION)
+            self.assertEqual(summary["cost_model"]["two_x_mode"], "same_tape_fee_overlay")
+            self.assertEqual(summary["cost_model"]["order_days"], ORDER_DAYS)
+            for key in REQUIRED_SUMMARY_KEYS:
+                self.assertIn(key, summary)
+            self.assertEqual(summary["runs"]["H1_1x"]["n_fills"], summary["runs"]["H1_2x"]["n_fills"])
+            self.assertLess(
+                float(summary["runs"]["H2_2x"]["final_nav"]),
+                float(summary["runs"]["H2_1x"]["final_nav"]),
+            )
+            self.assertIn("holdout", summary["runs"]["H1_1x"]["windows"])
+            self.assertIn("versus", summary)
+            self.assertLess(int(summary["runs"]["EW_1x"]["n_fills"]), 4000)
+            self.assertLess(int(summary["runs"]["SPY_1x"]["n_fills"]), 50)
 
 
 class RegenTests(unittest.TestCase):

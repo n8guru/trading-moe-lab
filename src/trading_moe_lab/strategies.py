@@ -32,7 +32,7 @@ def _month_end_before(asof: date, calendar: tuple[date, ...]) -> date | None:
     return prev_month_days[-1]
 
 
-def _is_rebalance_day(asof: date, spec: ExperimentSpec, calendar: tuple[date, ...]) -> bool:
+def is_rebalance_day(asof: date, spec: ExperimentSpec, calendar: tuple[date, ...]) -> bool:
     if spec.rebalance == "DAILY":
         return True
     if spec.rebalance == "MONTHLY":
@@ -133,7 +133,7 @@ def target_weights(
 ) -> dict[str, Decimal]:
     if asof not in calendar:
         return dict(cache.weights)
-    if not _is_rebalance_day(asof, spec, calendar) and cache.weights:
+    if not is_rebalance_day(asof, spec, calendar) and cache.weights:
         return dict(cache.weights)
     raw = _compute(spec, bars, universe, asof)
     sized = apply_vol_and_cash(raw, bars, asof, spec)

@@ -13,10 +13,11 @@
     "bars/SPY.csv": "1d21d886c67c66586d04b20a090c518bed453e94eff3eda0df0e97fadc044929",
     "bars/TLT.csv": "2be50b28b989d10f118c61c64690d69a213a7e287ef6f9da7710e2022b2e7cff",
     "bars/VNQ.csv": "369b2a08181c5031746cd9a55eb61b4d8a804383ab5bab65c13776df2ecf8138",
+    "manifest.json": "b8f12cfd9ce20e2b71fca156c0d3f3e2730126a4a4c764f61f963ba42ef3a375",
     "universe.json": "ffd654a4e707717df26cd0ae4532dad0f1ef3e3b5e64514cecbee357c9850cac"
   },
   "float_policy_id": "decimal-v0-8dp-half-even",
-  "manifest_id": "e5b655f35ccdc60ef684ebd59290eb2e67035cd5b8236b3f95f1ffa42017be36",
+  "manifest_id": "362b51b9133e20793413f7b90d466da671ed2b76a16937d429ad5989581361e0",
   "note": "Content-addressed fixture lock. Tests fail if any file is edited.",
   "seed": "trading-moe-lab-fixture-v0",
   "start": "2018-01-02",

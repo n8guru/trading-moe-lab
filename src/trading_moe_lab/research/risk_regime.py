@@ -17,16 +17,22 @@ class RiskRegimeExpert:
         risk["vol_target_annual"] = "0.10"
         risk["vol_cap"] = "1.0"
         m["risk"] = risk
+        vol = (ctx.features or {}).get("spy_realized_vol_ann")
+        dd = (ctx.features or {}).get("spy_max_dd_research")
         m["notes"] = (
             "Same H1 signals; more aggressive scale-down to cash when realized vol is high. "
-            "vol_cap locked at 1.0 — this expert must never propose leverage."
+            "vol_cap locked at 1.0 — this expert must never propose leverage. "
+            f"Research-window SPY vol={vol} maxDD={dd}."
         )
         return [
             Proposal(
                 expert_role=self.role,
                 title="H1 vol-target 10%",
                 family="H1_DUAL_MOMENTUM",
-                rationale="Regime overlay is exposure reduction to cash, never gross > 100%.",
+                rationale=(
+                    "Regime overlay is exposure reduction to cash, never gross > 100%. "
+                    f"Observed research-window SPY vol={vol}, maxDD={dd}."
+                ),
                 spec_draft=m,
             )
         ]

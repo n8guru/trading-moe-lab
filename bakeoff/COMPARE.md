@@ -9,10 +9,12 @@ performance advertisement.
 | Field | trading-moe-lab | ATD |
 | --- | --- | --- |
 | Git / version | | |
+| Protocol | 1.1.0 | |
 | Fixture digest (`digests.json` sha256) | | |
 | Eval window | 2018-01-02 .. 2023-12-29 | 2018-01-02 .. 2023-12-29 |
 | Initial cash | 1000000.00 | 1000000.00 |
 | Cost 1x / 2x / adverse | 10 / 20 / 5 bps | 10 / 20 / 5 bps |
+| 2x mode | same_tape_fee_overlay | |
 | Return semantic | TOTAL_RETURN | TOTAL_RETURN |
 | Float / decimal policy | decimal-v0-8dp-half-even | |
 | Venue | LOCAL_SIM | LOCAL_SIM (required) |

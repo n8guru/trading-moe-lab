@@ -21,6 +21,12 @@ CREATE TABLE IF NOT EXISTS meta (
   v TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS bakeoff_owner (
+  slot TEXT PRIMARY KEY,
+  lab TEXT NOT NULL,
+  created_ts TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS trials (
   trial_id TEXT PRIMARY KEY,
   spec_hash TEXT NOT NULL,
@@ -88,6 +94,33 @@ CREATE TABLE IF NOT EXISTS champion (
 """
 
 TERMINAL_STATUSES = frozenset({"ACCEPTED", "REJECTED", "INCONCLUSIVE", "FAILED", "REGISTERED"})
+BAKEOFF_OWNER_SLOT = "bakeoff"
+BAKEOFF_OWNER_LAB = "trading-moe-lab"
+
+
+def db_is_bakeoff_owned(path: Path | str) -> bool:
+    """Read-only check for the bake-off owner marker. Does not create or mutate the file."""
+    p = Path(path)
+    if not p.exists() or not p.is_file():
+        return False
+    try:
+        uri = "file:" + p.resolve().as_posix() + "?mode=ro"
+        cx = sqlite3.connect(uri, uri=True)
+    except sqlite3.Error:
+        return False
+    try:
+        row = cx.execute(
+            "SELECT lab FROM bakeoff_owner WHERE slot=?",
+            (BAKEOFF_OWNER_SLOT,),
+        ).fetchone()
+        if row is None:
+            return False
+        lab = row[0] if not isinstance(row, sqlite3.Row) else row["lab"]
+        return str(lab) == BAKEOFF_OWNER_LAB
+    except sqlite3.Error:
+        return False
+    finally:
+        cx.close()
 
 
 def _utcnow() -> str:
@@ -143,6 +176,19 @@ class Store:
 
     def audit_tip(self) -> str:
         return self._cx.execute("SELECT v FROM meta WHERE k='audit_tip'").fetchone()["v"]
+
+    def mark_bakeoff_owned(self) -> None:
+        self._cx.execute(
+            "INSERT OR REPLACE INTO bakeoff_owner(slot, lab, created_ts) VALUES (?,?,?)",
+            (BAKEOFF_OWNER_SLOT, BAKEOFF_OWNER_LAB, _utcnow()),
+        )
+
+    def is_bakeoff_owned(self) -> bool:
+        row = self._cx.execute(
+            "SELECT lab FROM bakeoff_owner WHERE slot=?",
+            (BAKEOFF_OWNER_SLOT,),
+        ).fetchone()
+        return bool(row) and str(row["lab"]) == BAKEOFF_OWNER_LAB
 
     # --- kill ---
     def get_kill(self, run_id: str) -> dict[str, Any] | None:

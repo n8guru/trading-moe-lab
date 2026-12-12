@@ -129,6 +129,7 @@ def _cmd_run_bakeoff(args: argparse.Namespace) -> int:
         fixtures_dir=Path(args.fixtures) if args.fixtures else None,
         out_dir=Path(args.out) if args.out else None,
         db_path=Path(args.db) if args.db else None,
+        replace_db=bool(args.replace_db),
     )
     print(f"bakeoff complete: {summary['outcomes']}")
     print(f"summary: {args.out or (repo_root() / 'bakeoff' / 'results' / 'summary.json')}")
@@ -204,6 +205,11 @@ def build_parser() -> argparse.ArgumentParser:
     bak.add_argument("--fixtures", default=None)
     bak.add_argument("--out", default=None)
     bak.add_argument("--db", default=None)
+    bak.add_argument(
+        "--replace-db",
+        action="store_true",
+        help="replace an existing --db only if it is bake-off-owned (marker table)",
+    )
     bak.set_defaults(func=_cmd_run_bakeoff)
 
     ho = sub.add_parser("consume-holdout", help="human-gated one-use holdout lease")

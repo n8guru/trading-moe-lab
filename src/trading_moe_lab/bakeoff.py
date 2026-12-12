@@ -19,6 +19,7 @@ from trading_moe_lab.metrics import (
     same_tape_fee_overlay,
     windowed_metrics,
 )
+from trading_moe_lab.errors import ConfigError, DataFault
 from trading_moe_lab.money import FLOAT_POLICY_ID
 from trading_moe_lab.paths import default_fixtures, repo_root
 from trading_moe_lab.protocol_knobs import (
@@ -37,8 +38,49 @@ from trading_moe_lab.protocol_knobs import (
     cost_block,
     windows as protocol_windows,
 )
-from trading_moe_lab.store import Store
+from trading_moe_lab.store import Store, db_is_bakeoff_owned
 from trading_moe_lab.universe import load_universe
+
+
+def _unlink_sqlite(path: Path) -> None:
+    path.unlink()
+    for suffix in ("-wal", "-shm"):
+        side = Path(str(path) + suffix)
+        if side.exists():
+            side.unlink()
+
+
+def _prepare_bakeoff_db(db_path: Path, *, explicit: bool, replace_db: bool) -> None:
+    """Replace an existing SQLite file only after the caller has validated fixtures.
+
+    Default bake-off DBs under out_dir may be replaced when they carry the
+    bake-off owner marker. An explicitly supplied path is refused unless
+    ``replace_db`` is set AND the file is bake-off-owned.
+    """
+    if not db_path.exists():
+        return
+    owned = db_is_bakeoff_owned(db_path)
+    if explicit:
+        if not replace_db:
+            raise ConfigError(
+                f"refusing to replace existing --db {db_path}: pass --replace-db "
+                "only for a bake-off-owned database"
+            )
+        if not owned:
+            raise ConfigError(
+                f"refusing to replace {db_path}: not a bake-off-owned database "
+                "(missing bakeoff_owner marker). Workspace simulations, trials, "
+                "and holdout leases are left intact."
+            )
+        _unlink_sqlite(db_path)
+        return
+    if not owned:
+        raise ConfigError(
+            f"refusing to replace default bake-off DB {db_path}: it is not "
+            "bake-off-owned. Move it aside, or pass --db PATH --replace-db for "
+            "a verified bake-off-owned file."
+        )
+    _unlink_sqlite(db_path)
 
 
 def _float_nav(nav: list[tuple[str, str]]) -> list[tuple[str, float]]:
@@ -49,23 +91,25 @@ def run_bakeoff(
     fixtures_dir: Path | None = None,
     out_dir: Path | None = None,
     db_path: Path | None = None,
+    replace_db: bool = False,
 ) -> dict[str, Any]:
     root = repo_root()
     fixtures_dir = Path(fixtures_dir or default_fixtures())
     out_dir = Path(out_dir or (root / "bakeoff" / "results"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    db_path = Path(db_path or (out_dir / "bakeoff.sqlite"))
-    if db_path.exists():
-        db_path.unlink()
-    for suffix in ("-wal", "-shm"):
-        p = Path(str(db_path) + suffix)
-        if p.exists():
-            p.unlink()
+    explicit_db = db_path is not None
+    db_path = Path(db_path) if explicit_db else (out_dir / "bakeoff.sqlite")
 
-    write_frozen_specs(fixtures_dir / "specs")
+    # Validate fixtures/inputs BEFORE touching any database.
+    if not fixtures_dir.is_dir():
+        raise DataFault(f"fixtures dir missing: {fixtures_dir}")
     bars = load_barset(fixtures_dir, verify_digests=True)
     universe = load_universe(fixtures_dir / "universe.json")
+    write_frozen_specs(fixtures_dir / "specs")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    _prepare_bakeoff_db(db_path, explicit=explicit_db, replace_db=replace_db)
     store = Store(db_path)
+    store.mark_bakeoff_owned()
     specs = frozen_specs()
 
     runs: dict[str, Any] = {}

@@ -81,6 +81,25 @@ class BakeoffDbSafetyTests(unittest.TestCase):
             self.assertIn("H1_1x", second["runs"])
             self.assertTrue(db_is_bakeoff_owned(db))
 
+    def test_hash_in_filename_does_not_inherit_prefix_marker(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            owned = td / "lab.sqlite"
+            store = Store(owned)
+            store.mark_bakeoff_owned()
+            store.close()
+            self.assertTrue(db_is_bakeoff_owned(owned))
+            other = td / "lab.sqlite#archive"
+            self._workspace_db(other)
+            self.assertFalse(db_is_bakeoff_owned(other))
+            with self.assertRaises(ConfigError):
+                run_bakeoff(fixtures_dir=fixtures(), out_dir=td / "out", db_path=other, replace_db=True)
+            store2 = Store(other)
+            ids = [t.trial_id for t in store2.list_trials()]
+            store2.close()
+            self.assertIn("keep-me", ids)
+            self.assertTrue(other.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -104,7 +104,7 @@ def db_is_bakeoff_owned(path: Path | str) -> bool:
     if not p.exists() or not p.is_file():
         return False
     try:
-        uri = "file:" + p.resolve().as_posix() + "?mode=ro"
+        uri = p.resolve().as_uri() + "?mode=ro"
         cx = sqlite3.connect(uri, uri=True)
     except sqlite3.Error:
         return False

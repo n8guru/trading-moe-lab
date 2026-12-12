@@ -45,7 +45,12 @@ def max_buy_qty(
     adverse_bps: int,
     cost_bps: int,
 ) -> int:
-    """Whole shares of `symbol` that fit cash, name cap (risky names), and gross cap."""
+    """Whole shares of `symbol` that fit cash, name cap (risky names), and gross cap.
+
+    ``nav`` is current open-marked NAV (equity + cash.total()). Buy sizing haircuts
+    NAV by a conservative adverse+fee bound so post-fill gross at the same open
+    cannot exceed ``max_gross_exposure``.
+    """
     if qty <= 0 or symbol not in prices:
         return 0
     px = D(prices[symbol])
@@ -54,29 +59,20 @@ def max_buy_qty(
     cash_qty = shares_from_notional(settled_cash, unit)
     gross = portfolio_gross(positions, prices)
     max_gross = D(spec.risk.max_gross_exposure)
-    gross_room = q_money(sim_nav * max_gross - gross) if sim_nav > 0 else ZERO
-    gross_qty = shares_from_notional(gross_room, px) if gross_room > 0 else 0
-    if symbol == spec.cash_vehicle:
-        name_qty = cash_qty
-        max_name = None
-    else:
-        max_name = D(spec.risk.max_name_weight)
-        current_name = q_money(D(positions.get(symbol, 0)) * px)
-        name_room = q_money(sim_nav * max_name - current_name) if sim_nav > 0 else ZERO
-        name_qty = shares_from_notional(name_room, px) if name_room > 0 else 0
-    qty_out = max(0, min(int(qty), cash_qty, gross_qty, name_qty))
-    current_gross = gross
+    max_name = None if symbol == spec.cash_vehicle else D(spec.risk.max_name_weight)
+    qty_out = max(0, min(int(qty), cash_qty))
     held = int(positions.get(symbol, 0))
-    # Walk back whole shares so open-marked notional cannot exceed the cap (floor
-    # division plus sequential names can otherwise overshoot by a few bp).
+    # Walk back so open-marked equity / post-buy NAV (NAV haircut = conservative
+    # cash outlay minus open mark) stays <= caps.
     while qty_out > 0 and sim_nav > 0:
-        next_gross = q_money(current_gross + D(qty_out) * px)
-        if next_gross / sim_nav > max_gross:
+        next_equity = q_money(gross + D(qty_out) * px)
+        next_nav = q_money(sim_nav + D(qty_out) * (px - unit))
+        if next_nav <= 0 or next_equity / next_nav > max_gross:
             qty_out -= 1
             continue
         if max_name is not None:
             next_name = q_money(D(held + qty_out) * px)
-            if next_name / sim_nav > max_name:
+            if next_name / next_nav > max_name:
                 qty_out -= 1
                 continue
         break
@@ -173,6 +169,7 @@ def gate_orders(
         unit = conservative_buy_price(px, adverse_bps, cost_bps)
         cost = q_money(D(order.qty) * unit)
         sim_cash = q_money(sim_cash - cost)
+        sim_nav = q_money(sim_nav + D(order.qty) * (px - unit))
         buy_pos[order.symbol] = buy_pos.get(order.symbol, 0) + order.qty
         accepted.append(order)
     return accepted, reasons

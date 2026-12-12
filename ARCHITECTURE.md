@@ -65,14 +65,18 @@ Deterministic given `(bars, ExperimentSpec, seed)`:
 3. If kill latched → skip order generation, keep positions, still mark.
 4. Else compute target weights from **strictly prior closes**.
 5. Size whole shares from open prices; **sells execute first**, T+1 proceeds stay pending.
-6. Re-size/gate buys against **actual post-sell positions** and settled cash.
-   Partial sell fills cannot inflate gross. Risky names clip to `max_name_weight`;
-   remainder sleeves to BIL (exempt from the name cap) or stays USD.
+6. Re-size/gate buys against **actual post-sell positions**, settled cash, and
+   post-sell open NAV. Buy sizing haircuts NAV by conservative adverse+fee so
+   post-fill gross at the same open (`equity / (equity + cash.total())`) stays
+   ≤ `max_gross_exposure`. Partial sell fills cannot inflate gross. Risky names
+   clip to `max_name_weight`; remainder sleeves to BIL (exempt from the name cap)
+   or stays USD. Policy id: `exec-v2`.
 7. `LocalSimBroker`: adverse price, optional deterministic partials, cash fee.
 8. EOD mark at close; update peak NAV; maybe latch kill; persist session.
 
-Session rows are idempotent: same `session_id` + payload hash returns the
-cached book; a hash mismatch is a hard error.
+Session rows are idempotent: same `session_id` + payload hash **and** matching
+`execution_policy_id` returns the cached book; a hash mismatch is a hard error;
+a policy mismatch refuses the run (`choose a new --run-id`).
 
 ## Data
 
@@ -84,6 +88,8 @@ Fixture loader verifies SHA-256. Universe members carry inception/delist.
 SQLite WAL (`Store`): trials, holdout leases, kill switch, sessions, NAV,
 append-only audit chain (`prev_hash` → `entry_hash`). Champion slot can be
 set **only** from an ACCEPTED trial via explicit store API (not experts).
+Bake-off ownership (`bakeoff_owner`) is probed with `Path.as_uri()` plus
+`?mode=ro` so `#`/`?` in a filename cannot be parsed as a URI fragment.
 
 ## Float policy
 

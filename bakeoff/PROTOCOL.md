@@ -60,6 +60,8 @@ Regimes encoded in the synthesizer (bull / bear / sideways, 2020 crash,
 | Money | Decimal, 8 dp, `ROUND_HALF_EVEN` (`float_policy_id=decimal-v0-8dp-half-even`) |
 | Vol targeting | scale-**down** only, cap **100%**, leftover to cash vehicle |
 | Single-name cap vs BIL | **Risky names** are clipped to `max_name_weight`. Remainder goes to the cash vehicle (BIL) if it is in the spec universe. BIL is **exempt** from the single-name cap and may fill up to `max_gross_exposure`. Any leftover that cannot go to BIL stays **settled USD**. The risk gate clips (does not reject) risky buys to remaining name/gross/cash room. |
+| Execution policy | `execution_policy_id=exec-v2`: sells fill first; buys are sized against **post-sell** positions, settled cash, and open NAV haircut by conservative adverse+fee so **post-fill** open-marked gross (`equity / (equity + cash.total())`) cannot exceed `max_gross_exposure`. Replay identity is `(run_id, execution_policy_id)`; a cached session with a different policy is refused (`choose a new --run-id`). Default CLI `--run-id` includes the policy id. |
+| Bake-off SQLite | Default DB is bake-off-owned under `--out` (`bakeoff_owner` marker). An explicit `--db` that already exists is refused unless `--replace-db` **and** the file is verifiably this lab's bake-off DB. Ownership is checked with `Path.as_uri() + "?mode=ro"` so a `#` or `?` in the filename cannot alias another file. Fixtures are validated **before** any delete. |
 | Cash vehicle | BIL |
 | Benchmarks | SPY buy-hold, equal-weight non-cash allowlist, 100% BIL |
 | Sharpe RF | BIL daily TR on the same calendar (declared; not a constant 0 or 2%) |

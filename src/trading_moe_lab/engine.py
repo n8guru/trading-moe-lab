@@ -320,8 +320,9 @@ def run_engine(
             if is_t1_complete:
                 # T+1: only spend newly settled cash; do not start a fresh sell/buy churn.
                 planned = [o for o in planned if o.side == "BUY"]
-            gated, reasons = gate_orders(
-                planned,
+            sells = [o for o in planned if o.side == "SELL"]
+            gated_sells, sell_reasons = gate_orders(
+                sells,
                 spec=spec,
                 universe=universe,
                 session=session,
@@ -332,11 +333,46 @@ def run_engine(
                 adverse_bps=spec.cost.adverse_bps,
                 cost_bps=spec.cost.bps_2x,
             )
-            rejected.extend(reasons)
-            session_orders = gated
-            if gated:
-                session_fills = broker.execute(session_id, session, gated, today)
-                for fill in session_fills:
+            rejected.extend(sell_reasons)
+            session_orders.extend(gated_sells)
+            if gated_sells:
+                sell_fills = broker.execute(session_id, session, gated_sells, today)
+                session_fills.extend(sell_fills)
+                for fill in sell_fills:
+                    _apply_fill(book, fill, next_sess)
+
+            # Re-plan buys against ACTUAL post-sell positions. Unsold remainder
+            # (partial fills) stays; T+1 proceeds stay pending and cannot fund buys.
+            replanned = _plan_orders(
+                run_id,
+                session_id,
+                session,
+                book.positions,
+                desired,
+                opens,
+                book.cash.settled,
+                spec.cost.adverse_bps,
+                spec.cost.bps_2x,
+            )
+            buys = [o for o in replanned if o.side == "BUY"]
+            gated_buys, buy_reasons = gate_orders(
+                buys,
+                spec=spec,
+                universe=universe,
+                session=session,
+                positions=book.positions,
+                prices=opens,
+                nav=nav_open,
+                settled_cash=book.cash.settled,
+                adverse_bps=spec.cost.adverse_bps,
+                cost_bps=spec.cost.bps_2x,
+            )
+            rejected.extend(buy_reasons)
+            session_orders.extend(gated_buys)
+            if gated_buys:
+                buy_fills = broker.execute(session_id, session, gated_buys, today)
+                session_fills.extend(buy_fills)
+                for fill in buy_fills:
                     _apply_fill(book, fill, next_sess)
             if reb:
                 t1_complete_on = next_sess
@@ -354,6 +390,7 @@ def run_engine(
             "positions": {k: v for k, v in sorted(book.positions.items()) if v},
             "cash": book.cash.snapshot(),
             "nav": str(nav_close),
+            "nav_open": str(nav_open),
             "gross": str(gross),
             "n_orders": len(session_orders),
             "n_fills": len(session_fills),

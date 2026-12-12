@@ -1,0 +1,39 @@
+{
+  "allowlisted": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "TLT",
+    "GLD",
+    "VNQ",
+    "BIL"
+  ],
+  "cost": {
+    "adverse_bps": 5,
+    "bps_1x": 10,
+    "bps_2x": 20
+  },
+  "eval_window": {
+    "end": "2023-12-29",
+    "start": "2018-01-02"
+  },
+  "holdout_window": {
+    "end": "2023-12-29",
+    "start": "2022-01-03"
+  },
+  "initial_cash": "1000000.00",
+  "n_spy_sessions": 1564,
+  "note": "ATD must consume these bars and knobs. See bakeoff/PROTOCOL.md.",
+  "pit_probes": [
+    "OLDZ",
+    "NEWZ"
+  ],
+  "protocol_version": "1.1.0",
+  "research_window": {
+    "end": "2021-12-31",
+    "start": "2018-01-02"
+  },
+  "seed": 42
+}

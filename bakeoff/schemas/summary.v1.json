@@ -1,0 +1,47 @@
+{
+  "title": "trading-moe-lab bake-off summary.json (protocol 1.1.0)",
+  "note": "ATD should emit the same required keys. This is a contract, not JSON-Schema tooling.",
+  "required": [
+    "protocol_version",
+    "venue",
+    "float_policy_id",
+    "digests_sha256",
+    "initial_cash",
+    "return_semantic",
+    "cost_model",
+    "runs",
+    "outcomes",
+    "windows"
+  ],
+  "locked_values": {
+    "protocol_version": "1.1.0",
+    "venue": "LOCAL_SIM",
+    "float_policy_id": "decimal-v0-8dp-half-even",
+    "initial_cash": "1000000.00",
+    "return_semantic": "TOTAL_RETURN",
+    "cost_model.two_x_mode": "same_tape_fee_overlay",
+    "cost_model.order_days": "rebalance_session_plus_next_t1_buy_completion",
+    "windows.eval": {"start": "2018-01-02", "end": "2023-12-29"},
+    "windows.research": {"start": "2018-01-02", "end": "2021-12-31"},
+    "windows.holdout": {"start": "2022-01-03", "end": "2023-12-29"}
+  },
+  "required_runs": [
+    "H1_1x",
+    "H1_2x",
+    "H2_1x",
+    "H2_2x",
+    "H3_1x",
+    "H3_2x",
+    "SPY_1x",
+    "EW_1x",
+    "CASH_1x"
+  ],
+  "required_metric_keys": [
+    "cagr",
+    "max_drawdown",
+    "sharpe",
+    "hit_rate",
+    "turnover_annualized",
+    "total_return"
+  ]
+}

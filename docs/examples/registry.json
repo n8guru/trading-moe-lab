@@ -1,0 +1,151 @@
+{
+  "audit_tip": "437ab1b8ab7f09c703c71921ea0d8fb0573c7d1e09eaf239c1dc306d3cd37c7f",
+  "champion": null,
+  "holdout_leases": [],
+  "trials": [
+    {
+      "created_ts": "2026-12-12T05:19:44Z",
+      "family": "H1_DUAL_MOMENTUM",
+      "metrics_json": "{\"cagr\":\"-0.08488689\",\"display_float64\":{\"cagr\":-0.08488689208921713,\"hit_rate\":0.5598208573256558,\"max_drawdown\":0.5566249338608216,\"sharpe\":-0.8554965158858087,\"total_return\":-0.4120731420180854,\"turnover_annualized\":3.7288294775835187},\"hit_rate\":\"0.55982086\",\"max_drawdown\":\"0.55662493\",\"n_fills\":100,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.85549652\",\"total_return\":\"-0.41207314\",\"turnover_annualized\":\"3.72882948\"}",
+      "notes": "pre-registered bake-off 1x",
+      "source": "run_bakeoff",
+      "spec_hash": "5e8e0b937fd83c1bad3bff50a1bf9b3bfe9245a51c2e23c5d8c7fadd4784cc61",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":\"TLT\",\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H1_DUAL_MOMENTUM\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":252,\"name\":\"H1 dual momentum (absolute + relative, Antonacci-style method)\",\"notes\":\"Relative winner of SPY vs EFA; hold winner only if 12m TR > BIL; else TLT if TLT 12m > BIL else BIL. Vol targeting scale-down only. Citation is methodological (Antonacci GEM), not a performance claim.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":\"0.12\"},\"risk_assets\":[\"SPY\",\"EFA\"],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h1-dual-momentum-v0\",\"top_k\":1,\"universe\":[\"SPY\",\"EFA\",\"TLT\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-H1-1x"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:44Z",
+      "family": "H1_DUAL_MOMENTUM",
+      "metrics_json": "{\"cagr\":\"-0.08970464\",\"display_float64\":{\"cagr\":-0.08970463742734257,\"hit_rate\":0.5591810620601407,\"max_drawdown\":0.5695018226947657,\"sharpe\":-0.8782380906308592,\"total_return\":-0.43036473385736285,\"turnover_annualized\":3.7864389374056864},\"hit_rate\":\"0.55918106\",\"max_drawdown\":\"0.56950182\",\"n_fills\":100,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.87823809\",\"total_return\":\"-0.43036473\",\"turnover_annualized\":\"3.78643894\"}",
+      "notes": "pre-registered bake-off 2x same-tape overlay",
+      "source": "run_bakeoff",
+      "spec_hash": "5e8e0b937fd83c1bad3bff50a1bf9b3bfe9245a51c2e23c5d8c7fadd4784cc61",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":\"TLT\",\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H1_DUAL_MOMENTUM\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":252,\"name\":\"H1 dual momentum (absolute + relative, Antonacci-style method)\",\"notes\":\"Relative winner of SPY vs EFA; hold winner only if 12m TR > BIL; else TLT if TLT 12m > BIL else BIL. Vol targeting scale-down only. Citation is methodological (Antonacci GEM), not a performance claim.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":\"0.12\"},\"risk_assets\":[\"SPY\",\"EFA\"],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h1-dual-momentum-v0\",\"top_k\":1,\"universe\":[\"SPY\",\"EFA\",\"TLT\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-H1-2x-overlay"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:45Z",
+      "family": "H2_CS_MOMENTUM",
+      "metrics_json": "{\"cagr\":\"-0.05209543\",\"display_float64\":{\"cagr\":-0.05209543045938917,\"hit_rate\":0.5547024952015355,\"max_drawdown\":0.4544479706546115,\"sharpe\":-0.7321297365070448,\"total_return\":-0.27410472626183846,\"turnover_annualized\":3.9052729438444485},\"hit_rate\":\"0.55470250\",\"max_drawdown\":\"0.45444797\",\"n_fills\":131,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.73212974\",\"total_return\":\"-0.27410473\",\"turnover_annualized\":\"3.90527294\"}",
+      "notes": "pre-registered bake-off 1x",
+      "source": "run_bakeoff",
+      "spec_hash": "66595bea68eae7d5464d82450f771fc945268b3a720c7e62af9921f77a361d0c",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H2_CS_MOMENTUM\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":252,\"name\":\"H2 cross-sectional relative momentum top-2\",\"notes\":\"Hold top-2 12m TR names among non-cash universe iff each beats BIL 12m; else sleeve to BIL.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.55\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":\"0.15\"},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h2-cs-momentum-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"TLT\",\"GLD\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-H2-1x"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:45Z",
+      "family": "H2_CS_MOMENTUM",
+      "metrics_json": "{\"cagr\":\"-0.05659960\",\"display_float64\":{\"cagr\":-0.0565995991707085,\"hit_rate\":0.5547024952015355,\"max_drawdown\":0.4689836206465649,\"sharpe\":-0.7695401212440501,\"total_return\":-0.29451450088351666,\"turnover_annualized\":3.9646109996626753},\"hit_rate\":\"0.55470250\",\"max_drawdown\":\"0.46898362\",\"n_fills\":131,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.76954012\",\"total_return\":\"-0.29451450\",\"turnover_annualized\":\"3.96461100\"}",
+      "notes": "pre-registered bake-off 2x same-tape overlay",
+      "source": "run_bakeoff",
+      "spec_hash": "66595bea68eae7d5464d82450f771fc945268b3a720c7e62af9921f77a361d0c",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H2_CS_MOMENTUM\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":252,\"name\":\"H2 cross-sectional relative momentum top-2\",\"notes\":\"Hold top-2 12m TR names among non-cash universe iff each beats BIL 12m; else sleeve to BIL.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.55\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":\"0.15\"},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h2-cs-momentum-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"TLT\",\"GLD\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-H2-2x-overlay"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:46Z",
+      "family": "H3_REVERSAL",
+      "metrics_json": "{\"cagr\":\"-0.08241310\",\"display_float64\":{\"cagr\":-0.08241309848600958,\"hit_rate\":0.47472808701215613,\"max_drawdown\":0.5576727142450544,\"sharpe\":-0.45757472967414176,\"total_return\":-0.4024924034004,\"turnover_annualized\":17.032796477837643},\"hit_rate\":\"0.47472809\",\"max_drawdown\":\"0.55767271\",\"n_fills\":305,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.45757473\",\"total_return\":\"-0.40249240\",\"turnover_annualized\":\"17.03279648\"}",
+      "notes": "pre-registered bake-off 1x",
+      "source": "run_bakeoff",
+      "spec_hash": "cad30f9295536909b9644f32c06965972cc9b53a542c519248051dd4b54722a5",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":80},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H3_REVERSAL\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":5,\"name\":\"H3 2-5 day reversal (tiny quota; expected INCONCLUSIVE)\",\"notes\":\"Buy the two worst 5-session TR names, rebalance every 5 sessions. High turnover plus 10\\u201320 bps costs plus adverse/partial fills. Pre-registered expected outcome: INCONCLUSIVE / FAIL after costs. Tiny familywise quota.\",\"params\":{},\"rebalance\":\"EVERY_N_DAYS\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.55\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h3-reversal-2to5d-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-H3-1x"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:46Z",
+      "family": "H3_REVERSAL",
+      "metrics_json": "{\"cagr\":\"-0.10427446\",\"display_float64\":{\"cagr\":-0.10427445683053765,\"hit_rate\":0.4696097248880358,\"max_drawdown\":0.6213424603773628,\"sharpe\":-0.4996549018971317,\"total_return\":-0.4828232716008,\"turnover_annualized\":18.799987437307006},\"hit_rate\":\"0.46960972\",\"max_drawdown\":\"0.62134246\",\"n_fills\":305,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.49965490\",\"total_return\":\"-0.48282327\",\"turnover_annualized\":\"18.79998744\"}",
+      "notes": "pre-registered bake-off 2x same-tape overlay",
+      "source": "run_bakeoff",
+      "spec_hash": "cad30f9295536909b9644f32c06965972cc9b53a542c519248051dd4b54722a5",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":80},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"H3_REVERSAL\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":5,\"name\":\"H3 2-5 day reversal (tiny quota; expected INCONCLUSIVE)\",\"notes\":\"Buy the two worst 5-session TR names, rebalance every 5 sessions. High turnover plus 10\\u201320 bps costs plus adverse/partial fills. Pre-registered expected outcome: INCONCLUSIVE / FAIL after costs. Tiny familywise quota.\",\"params\":{},\"rebalance\":\"EVERY_N_DAYS\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.35\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.55\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"h3-reversal-2to5d-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-H3-2x-overlay"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:46Z",
+      "family": "BENCHMARK_SPY",
+      "metrics_json": "{\"cagr\":\"-0.07554013\",\"display_float64\":{\"cagr\":-0.07554013216213637,\"hit_rate\":0.48112603966730644,\"max_drawdown\":0.5580349024353314,\"sharpe\":-0.46592571934221116,\"total_return\":-0.3751890306446939,\"turnover_annualized\":0.1993312308876408},\"hit_rate\":\"0.48112604\",\"max_drawdown\":\"0.55803490\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.46592572\",\"total_return\":\"-0.37518903\",\"turnover_annualized\":\"0.19933123\"}",
+      "notes": "pre-registered bake-off 1x",
+      "source": "run_bakeoff",
+      "spec_hash": "ae8fec069b71b301472f7c87e82b6e6af24cbc13c402413f7c621bfdec81bcf2",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_SPY\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"Buy and hold SPY\",\"notes\":\"Benchmark. Kill threshold is intentionally high so the benchmark is not frozen.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-spy-buyhold-v0\",\"top_k\":1,\"universe\":[\"SPY\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-SPY-1x"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:46Z",
+      "family": "BENCHMARK_SPY",
+      "metrics_json": "{\"cagr\":\"-0.07563082\",\"display_float64\":{\"cagr\":-0.07563082340816082,\"hit_rate\":0.48112603966730644,\"max_drawdown\":0.5585334034673758,\"sharpe\":-0.4656560883960296,\"total_return\":-0.37555595645397233,\"turnover_annualized\":0.19957813265880167},\"hit_rate\":\"0.48112604\",\"max_drawdown\":\"0.55853340\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.46565609\",\"total_return\":\"-0.37555596\",\"turnover_annualized\":\"0.19957813\"}",
+      "notes": "pre-registered bake-off 2x same-tape overlay",
+      "source": "run_bakeoff",
+      "spec_hash": "ae8fec069b71b301472f7c87e82b6e6af24cbc13c402413f7c621bfdec81bcf2",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_SPY\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"Buy and hold SPY\",\"notes\":\"Benchmark. Kill threshold is intentionally high so the benchmark is not frozen.\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-spy-buyhold-v0\",\"top_k\":1,\"universe\":[\"SPY\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-SPY-2x-overlay"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:47Z",
+      "family": "BENCHMARK_CASH",
+      "metrics_json": "{\"cagr\":\"0.01957050\",\"display_float64\":{\"cagr\":0.01957049957366509,\"hit_rate\":0.8055022392834293,\"max_drawdown\":0.001167031923050221,\"sharpe\":-0.8939817676924687,\"total_return\":0.12305199262353565,\"turnover_annualized\":0.15417137472995365},\"hit_rate\":\"0.80550224\",\"max_drawdown\":\"0.00116703\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.89398177\",\"total_return\":\"0.12305199\",\"turnover_annualized\":\"0.15417137\"}",
+      "notes": "pre-registered bake-off 1x",
+      "source": "run_bakeoff",
+      "spec_hash": "a874da4534678bb95e5b286790e75c3773ab2b8dec6ade08a12efc9f50fe7403",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_CASH\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"100% BIL cash vehicle\",\"notes\":\"\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-cash-bil-v0\",\"top_k\":1,\"universe\":[\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-CASH-1x"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:47Z",
+      "family": "BENCHMARK_CASH",
+      "metrics_json": "{\"cagr\":\"0.01958902\",\"display_float64\":{\"cagr\":0.019589017862559423,\"hit_rate\":0.8055022392834293,\"max_drawdown\":0.0011681517797770956,\"sharpe\":11.665008994183117,\"total_return\":0.12317413368408674,\"turnover_annualized\":0.15431903347317646},\"hit_rate\":\"0.80550224\",\"max_drawdown\":\"0.00116815\",\"n_fills\":2,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"11.66500899\",\"total_return\":\"0.12317413\",\"turnover_annualized\":\"0.15431903\"}",
+      "notes": "pre-registered bake-off 2x same-tape overlay",
+      "source": "run_bakeoff",
+      "spec_hash": "a874da4534678bb95e5b286790e75c3773ab2b8dec6ade08a12efc9f50fe7403",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_CASH\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"100% BIL cash vehicle\",\"notes\":\"\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"1.0\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-cash-bil-v0\",\"top_k\":1,\"universe\":[\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-CASH-2x-overlay"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:47Z",
+      "family": "BENCHMARK_EQUAL_WEIGHT",
+      "metrics_json": "{\"cagr\":\"-0.02399670\",\"display_float64\":{\"cagr\":-0.023996702034810843,\"hit_rate\":0.4875239923224568,\"max_drawdown\":0.4540893287064884,\"sharpe\":-0.2734821391303031,\"total_return\":-0.13535531804773,\"turnover_annualized\":0.5031096091941232},\"hit_rate\":\"0.48752399\",\"max_drawdown\":\"0.45408933\",\"n_fills\":711,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.27348214\",\"total_return\":\"-0.13535532\",\"turnover_annualized\":\"0.50310961\"}",
+      "notes": "pre-registered bake-off 1x",
+      "source": "run_bakeoff",
+      "spec_hash": "4359191139b4954fd53bb82a3660ae8e57feeba7d1886657c247500f57432bca",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_EQUAL_WEIGHT\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"Equal-weight allowlisted non-cash ETFs\",\"notes\":\"\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.20\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-equal-weight-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"TLT\",\"GLD\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-EW-1x"
+    },
+    {
+      "created_ts": "2026-12-12T05:19:47Z",
+      "family": "BENCHMARK_EQUAL_WEIGHT",
+      "metrics_json": "{\"cagr\":\"-0.02441915\",\"display_float64\":{\"cagr\":-0.0244191541544119,\"hit_rate\":0.4875239923224568,\"max_drawdown\":0.4554137779727886,\"sharpe\":-0.27593691362111256,\"total_return\":-0.13759380036122917,\"turnover_annualized\":0.5041705411514068},\"hit_rate\":\"0.48752399\",\"max_drawdown\":\"0.45541378\",\"n_fills\":711,\"n_obs\":1563,\"n_sessions\":1564,\"rf_declaration\":\"Sharpe uses excess daily total return versus the BIL cash-vehicle TR series on the same fixture calendar. When BIL is missing, RF = 0 (declared).\",\"rf_used\":\"BIL\",\"sharpe\":\"-0.27593691\",\"total_return\":\"-0.13759380\",\"turnover_annualized\":\"0.50417054\"}",
+      "notes": "pre-registered bake-off 2x same-tape overlay",
+      "source": "run_bakeoff",
+      "spec_hash": "4359191139b4954fd53bb82a3660ae8e57feeba7d1886657c247500f57432bca",
+      "spec_json": "{\"benchmark\":\"SPY\",\"cash_vehicle\":\"BIL\",\"cost\":{\"adverse_bps\":5,\"bps_1x\":10,\"bps_2x\":20,\"partial_fill_per_mille\":0},\"crash_asset\":null,\"eval_window\":{\"end\":\"2023-12-29\",\"start\":\"2018-01-02\"},\"execution_timing\":\"NEXT_OPEN\",\"family\":\"BENCHMARK_EQUAL_WEIGHT\",\"holdout_window\":{\"end\":\"2023-12-29\",\"start\":\"2022-01-03\"},\"lookback_days\":2,\"name\":\"Equal-weight allowlisted non-cash ETFs\",\"notes\":\"\",\"params\":{},\"rebalance\":\"MONTHLY\",\"rebalance_n_days\":5,\"research_window\":{\"end\":\"2021-12-31\",\"start\":\"2018-01-02\"},\"return_semantic\":\"TOTAL_RETURN\",\"risk\":{\"kill_drawdown\":\"0.90\",\"long_only\":true,\"max_gross_exposure\":\"1.0\",\"max_name_weight\":\"0.20\",\"unlevered\":true,\"vol_cap\":\"1.0\",\"vol_lookback_days\":20,\"vol_target_annual\":null},\"risk_assets\":[],\"schema_version\":\"1.0.0\",\"seed\":42,\"signal_timing\":\"PREV_CLOSE\",\"spec_id\":\"bench-equal-weight-v0\",\"top_k\":2,\"universe\":[\"SPY\",\"QQQ\",\"IWM\",\"EFA\",\"EEM\",\"TLT\",\"GLD\",\"VNQ\",\"BIL\"],\"venue\":\"LOCAL_SIM\"}",
+      "split": "bakeoff_eval",
+      "status": "REGISTERED",
+      "trial_id": "bakeoff-EW-2x-overlay"
+    }
+  ]
+}

@@ -64,9 +64,10 @@ Deterministic given `(bars, ExperimentSpec, seed)`:
 2. Settle T+1 cash.
 3. If kill latched → skip order generation, keep positions, still mark.
 4. Else compute target weights from **strictly prior closes**.
-5. Size whole shares from open prices; **sells before buys**.
-6. Risk gates: long-only, no oversell, allowlist, PIT tradable, settled cash,
-   name/gross caps ≤ 100%.
+5. Size whole shares from open prices; **sells execute first**, T+1 proceeds stay pending.
+6. Re-size/gate buys against **actual post-sell positions** and settled cash.
+   Partial sell fills cannot inflate gross. Risky names clip to `max_name_weight`;
+   remainder sleeves to BIL (exempt from the name cap) or stays USD.
 7. `LocalSimBroker`: adverse price, optional deterministic partials, cash fee.
 8. EOD mark at close; update peak NAV; maybe latch kill; persist session.
 

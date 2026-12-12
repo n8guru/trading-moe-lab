@@ -59,6 +59,7 @@ Regimes encoded in the synthesizer (bull / bear / sideways, 2020 crash,
 | Shares | integers (no fractional) |
 | Money | Decimal, 8 dp, `ROUND_HALF_EVEN` (`float_policy_id=decimal-v0-8dp-half-even`) |
 | Vol targeting | scale-**down** only, cap **100%**, leftover to cash vehicle |
+| Single-name cap vs BIL | **Risky names** are clipped to `max_name_weight`. Remainder goes to the cash vehicle (BIL) if it is in the spec universe. BIL is **exempt** from the single-name cap and may fill up to `max_gross_exposure`. Any leftover that cannot go to BIL stays **settled USD**. The risk gate clips (does not reject) risky buys to remaining name/gross/cash room. |
 | Cash vehicle | BIL |
 | Benchmarks | SPY buy-hold, equal-weight non-cash allowlist, 100% BIL |
 | Sharpe RF | BIL daily TR on the same calendar (declared; not a constant 0 or 2%) |
@@ -85,7 +86,7 @@ knobs**, and emit a `summary.json` with the metrics below.
 
 - Universe: SPY, QQQ, IWM, EFA, EEM, TLT, GLD, VNQ, BIL
 - Top-2 by 252-session TR among non-cash names, each must beat BIL 12m
-- Monthly, vol target 15%, cap 100%, name cap 55%
+- Monthly, vol target 15%, cap 100%, **risky** name cap 55% (BIL exempt; warm-up is BIL, not uninvested USD)
 
 ### H3 — 2–5 day reversal (tiny quota)
 

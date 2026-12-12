@@ -118,6 +118,48 @@ def apply_vol_and_cash(
     return {k: v for k, v in scaled.items() if v > 0}
 
 
+def apply_name_caps_and_cash(weights: dict[str, Decimal], spec: ExperimentSpec) -> dict[str, Decimal]:
+    """Clip risky names to max_name_weight; sleeve remainder to BIL; else USD.
+
+    Policy (bakeoff/PROTOCOL.md):
+    - ``max_name_weight`` applies to **risky** names, not the cash vehicle.
+    - Overflow from clipped risky names plus any already-assigned cash weight
+      is routed to the cash vehicle if it is in the spec universe.
+    - The cash vehicle may exceed ``max_name_weight`` up to ``max_gross_exposure``.
+    - Any leftover that cannot go to BIL stays settled USD (omitted from weights).
+    """
+    cash = spec.cash_vehicle
+    name_cap = D(spec.risk.max_name_weight)
+    gross_cap = D(spec.risk.max_gross_exposure)
+    clipped: dict[str, Decimal] = {}
+    overflow = ZERO
+    for k, v in weights.items():
+        if v <= 0 or k == cash:
+            continue
+        if v > name_cap:
+            clipped[k] = q_weight(name_cap)
+            overflow += v - name_cap
+        else:
+            clipped[k] = q_weight(v)
+    used = sum(clipped.values(), ZERO)
+    cash_w = q_weight(weights.get(cash, ZERO) + overflow)
+    room = gross_cap - used
+    if room < 0:
+        if used > 0:
+            scale = gross_cap / used
+            clipped = {k: q_weight(v * scale) for k, v in clipped.items()}
+            used = sum(clipped.values(), ZERO)
+        room = gross_cap - used
+        if room < 0:
+            room = ZERO
+        cash_w = ZERO
+    if cash_w > 0 and cash in spec.universe and room > 0:
+        alloc = cash_w if cash_w <= room else room
+        if alloc > 0:
+            clipped[cash] = q_weight(alloc)
+    return {k: v for k, v in clipped.items() if v > 0}
+
+
 class LastTargetCache:
     def __init__(self) -> None:
         self.weights: dict[str, Decimal] = {}
@@ -137,6 +179,7 @@ def target_weights(
         return dict(cache.weights)
     raw = _compute(spec, bars, universe, asof)
     sized = apply_vol_and_cash(raw, bars, asof, spec)
+    sized = apply_name_caps_and_cash(sized, spec)
     cache.weights = dict(sized)
     return sized
 

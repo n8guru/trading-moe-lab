@@ -11,7 +11,7 @@ from trading_moe_lab import VENUE, __version__
 from trading_moe_lab.bakeoff import run_bakeoff
 from trading_moe_lab.compare import compare_summaries, load_summary, render_markdown
 from trading_moe_lab.bars import load_barset
-from trading_moe_lab.engine import run_engine
+from trading_moe_lab.engine import EXECUTION_POLICY_ID, run_engine
 from trading_moe_lab.errors import ConfigError, HoldoutError
 from trading_moe_lab.frozen_specs import frozen_specs, write_frozen_specs
 from trading_moe_lab.metrics import metrics_bundle
@@ -57,7 +57,7 @@ def _cmd_run_sim(args: argparse.Namespace) -> int:
         bars,
         universe,
         store,
-        run_id=args.run_id or f"sim-{spec.spec_id}-{args.cost}",
+        run_id=args.run_id or f"sim-{spec.spec_id}-{args.cost}-{EXECUTION_POLICY_ID}",
         cost_multiple=args.cost,
     )
     mets = metrics_bundle(result.nav, result.fills, bars)
@@ -187,7 +187,11 @@ def build_parser() -> argparse.ArgumentParser:
     sim.add_argument("--fixtures", default=str(default_fixtures()))
     sim.add_argument("--db", default=str(default_var() / "lab.sqlite"))
     sim.add_argument("--cost", default="1x", choices=["1x", "2x"])
-    sim.add_argument("--run-id", default=None)
+    sim.add_argument(
+        "--run-id",
+        default=None,
+        help="session namespace; default includes EXECUTION_POLICY_ID so policy upgrades do not replay stale books",
+    )
     sim.add_argument("--out", default=None)
     sim.add_argument("--skip-digest", action="store_true")
     sim.set_defaults(func=_cmd_run_sim)

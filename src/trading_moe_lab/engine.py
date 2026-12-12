@@ -15,7 +15,7 @@ from typing import Any
 
 from trading_moe_lab.bars import Bar, BarSet
 from trading_moe_lab.broker import Fill, LocalSimBroker, Order
-from trading_moe_lab.errors import DataFault
+from trading_moe_lab.errors import ConfigError, DataFault
 from trading_moe_lab.hashes import canonical_json, sha256_text
 from trading_moe_lab.kill import KillSwitch
 from trading_moe_lab.money import D, ZERO, conservative_buy_price, notional, q_money, q_price, shares_from_notional
@@ -27,6 +27,8 @@ from trading_moe_lab.strategies import LastTargetCache, is_rebalance_day, target
 from trading_moe_lab.universe import Universe
 
 INITIAL_CASH_DEFAULT = D("1000000.00")
+# Bump when fill/sizing economics change without a spec_hash change.
+EXECUTION_POLICY_ID = "exec-v2"
 
 
 @dataclass
@@ -231,6 +233,7 @@ def run_engine(
             "run_id": run_id,
             "spec_hash": spec.spec_hash(),
             "cost_multiple": cost_multiple,
+            "execution_policy_id": EXECUTION_POLICY_ID,
             "initial_cash": str(cash0),
             "start": start.isoformat(),
             "end": end.isoformat(),
@@ -254,23 +257,24 @@ def run_engine(
             "cash": book.cash.snapshot(),
             "spec_hash": spec.spec_hash(),
             "cost_multiple": cost_multiple,
+            "execution_policy_id": EXECUTION_POLICY_ID,
         }
         payload_hash = sha256_text(canonical_json(payload))
         existing = store.get_session(session_id)
         if existing:
             # Idempotent replay: do not mutate. Restore from stored result if this is a fresh process
             # that somehow has empty book — bake-off / tests that share a store+run_id must not double fill.
-            cached = existing["result_json"]
-            store.put_session(session_id, run_id, session.isoformat(), payload_hash, {"cached": True})
-            # If payload matches, skip trading; still we need book to stay consistent. Tests that
-            # check idempotency re-run the whole engine on the same store/run_id and should see
-            # the same NAV series. For a full re-run we require a new run_id OR we reconstruct.
-            # Reconstructing is safer: apply cached fills is hard. Instead, if the entire run is
-            # replayed with the same run_id, we treat sessions as already processed and LOAD nav
-            # at end. For true intra-run crash recovery, result_json holds the post-session book.
             import json
 
             result = json.loads(existing["result_json"])
+            cached_policy = result.get("execution_policy_id")
+            if cached_policy != EXECUTION_POLICY_ID:
+                raise ConfigError(
+                    f"run_id {run_id!r} was recorded under execution_policy_id={cached_policy!r}; "
+                    f"current policy is {EXECUTION_POLICY_ID!r}. Pass a new --run-id; "
+                    "do not rewrite the historical run."
+                )
+            store.put_session(session_id, run_id, session.isoformat(), payload_hash, {"cached": True})
             t1_iso = result.get("t1_complete_on")
             t1_complete_on = date.fromisoformat(t1_iso) if t1_iso else None
             book.positions = {k: int(v) for k, v in result["positions"].items()}
@@ -341,8 +345,9 @@ def run_engine(
                 for fill in sell_fills:
                     _apply_fill(book, fill, next_sess)
 
-            # Re-plan buys against ACTUAL post-sell positions. Unsold remainder
-            # (partial fills) stays; T+1 proceeds stay pending and cannot fund buys.
+            # Re-plan buys against ACTUAL post-sell positions and post-sell open NAV.
+            # Unsold remainder stays; T+1 proceeds stay pending and cannot fund buys.
+            nav_after_sells = _mark(book.positions, opens, book.cash)
             replanned = _plan_orders(
                 run_id,
                 session_id,
@@ -362,7 +367,7 @@ def run_engine(
                 session=session,
                 positions=book.positions,
                 prices=opens,
-                nav=nav_open,
+                nav=nav_after_sells,
                 settled_cash=book.cash.settled,
                 adverse_bps=spec.cost.adverse_bps,
                 cost_bps=spec.cost.bps_2x,
@@ -391,6 +396,7 @@ def run_engine(
             "cash": book.cash.snapshot(),
             "nav": str(nav_close),
             "nav_open": str(nav_open),
+            "execution_policy_id": EXECUTION_POLICY_ID,
             "gross": str(gross),
             "n_orders": len(session_orders),
             "n_fills": len(session_fills),

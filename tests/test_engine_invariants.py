@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from trading_moe_lab.bars import load_barset
-from trading_moe_lab.engine import run_engine
+from trading_moe_lab.engine import EXECUTION_POLICY_ID, run_engine
+from trading_moe_lab.errors import ConfigError
 from trading_moe_lab.frozen_specs import frozen_specs
 from trading_moe_lab.hashes import sha256_text
 from trading_moe_lab.store import Store
@@ -69,6 +72,44 @@ class ReplayTests(unittest.TestCase):
             n_sessions2 = store._cx.execute("SELECT COUNT(*) AS n FROM sessions").fetchone()["n"]
             self.assertEqual(n_sessions, n_sessions2)
             self.assertEqual(r1.nav, r2.nav)
+            store.close()
+
+    def test_stale_execution_policy_refuses_replay(self) -> None:
+        fx = fixtures()
+        bars = load_barset(fx)
+        uni = load_universe(fx / "universe.json")
+        spec = frozen_specs()["H2"]
+        with tempfile.TemporaryDirectory() as td:
+            store = Store(Path(td) / "lab.sqlite")
+            run_engine(
+                spec,
+                bars,
+                uni,
+                store,
+                run_id="stale-pol",
+                cost_multiple="1x",
+                window=(date(2018, 1, 2), date(2018, 1, 4)),
+            )
+            row = store.get_session("stale-pol:2018-01-02")
+            self.assertIsNotNone(row)
+            cached = json.loads(row["result_json"])
+            cached["execution_policy_id"] = "exec-v1-stale"
+            store._cx.execute(
+                "UPDATE sessions SET result_json=? WHERE session_id=?",
+                (json.dumps(cached), "stale-pol:2018-01-02"),
+            )
+            with self.assertRaises(ConfigError) as ctx:
+                run_engine(
+                    spec,
+                    bars,
+                    uni,
+                    store,
+                    run_id="stale-pol",
+                    cost_multiple="1x",
+                    window=(date(2018, 1, 2), date(2018, 1, 4)),
+                )
+            self.assertIn("execution_policy_id", str(ctx.exception))
+            self.assertIn(EXECUTION_POLICY_ID, str(ctx.exception))
             store.close()
 
 
